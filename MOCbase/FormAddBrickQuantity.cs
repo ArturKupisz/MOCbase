@@ -74,7 +74,6 @@ namespace MOCbase
 
             InventoryRepository.AddQuantity(brick.Id, qtyToAdd);
 
-            // >>>>> NOWE
             QuantityUpdated?.Invoke();
 
             this.Close();
