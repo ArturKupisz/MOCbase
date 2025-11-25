@@ -108,5 +108,65 @@ namespace MOCbase.Repositories
                 Category = ""
             };
         }
+
+        public static List<Brick> GetBricksFiltered(string? serial, int? categoryId, string? color)
+        {
+            List<Brick> bricks = new();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            string sql =
+                @"SELECT b.Brick_id, b.SerialNumber, b.Color, b.Weight, b.Picture,
+                 IFNULL(i.Quantity, 0) AS Quantity,
+                 c.CategoryName
+                FROM Bricks b
+                LEFT JOIN Inventory i ON b.Brick_id = i.Brick_id
+                LEFT JOIN BrickCategory bc ON b.Brick_id = bc.Brick_id
+                LEFT JOIN Category c ON bc.Category_id = c.Category_id
+                WHERE 1 = 1";
+
+            if (!string.IsNullOrWhiteSpace(serial))
+            {
+                sql += " AND b.SerialNumber LIKE @serial";
+            }
+            if (categoryId.HasValue)
+            {
+                sql += " AND c.Category_id = @catId";
+            }
+            if (!string.IsNullOrWhiteSpace(color))
+            {
+                sql += " AND b.Color = @color";
+            }
+
+            using var cmd = new SQLiteCommand(sql, conn);
+
+            if (!string.IsNullOrWhiteSpace(serial))
+                cmd.Parameters.AddWithValue("@serial", $"%{serial}%");
+
+            if (categoryId.HasValue)
+                cmd.Parameters.AddWithValue("@catId", categoryId.Value);
+
+            if (!string.IsNullOrWhiteSpace(color))
+                cmd.Parameters.AddWithValue("@color", color);
+
+            using var reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                bricks.Add(new Brick
+                {
+                    Id = reader.GetInt32(0),
+                    SerialNumber = reader.GetString(1),
+                    Color = reader.GetString(2),
+                    Weight = reader.GetDouble(3),
+                    PicturePath = reader.IsDBNull(4) ? null : reader.GetString(4),
+                    Quantity = reader.GetInt32(5),
+                    Category = reader.IsDBNull(6) ? "Brak kategorii" : reader.GetString(6)
+                });
+            }
+
+            return bricks;
+        }
     }
 }

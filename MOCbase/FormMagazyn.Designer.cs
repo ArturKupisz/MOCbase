@@ -37,6 +37,7 @@
             cmbCategorySelect = new ComboBox();
             txtBoxSearch = new TextBox();
             panelScroll = new Panel();
+            panelInstrukcja = new Panel();
             panelMenu = new Panel();
             btnOptions = new Button();
             btnExit = new Button();
@@ -44,7 +45,6 @@
             btnMagazyn = new Button();
             btnProjekty = new Button();
             btnStronaGlowna = new Button();
-            panelInstrukcja = new Panel();
             panelHeader.SuspendLayout();
             panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
@@ -130,9 +130,9 @@
             // 
             txtBoxSearch.Location = new Point(187, 27);
             txtBoxSearch.Name = "txtBoxSearch";
+            txtBoxSearch.PlaceholderText = "Wpisz Numer Seryjny";
             txtBoxSearch.Size = new Size(210, 23);
             txtBoxSearch.TabIndex = 0;
-            txtBoxSearch.Text = "Wpisz Nazwe";
             // 
             // panelScroll
             // 
@@ -147,6 +147,15 @@
             panelScroll.Name = "panelScroll";
             panelScroll.Size = new Size(1284, 661);
             panelScroll.TabIndex = 4;
+            // 
+            // panelInstrukcja
+            // 
+            panelInstrukcja.AutoScroll = true;
+            panelInstrukcja.BackColor = SystemColors.ScrollBar;
+            panelInstrukcja.Location = new Point(96, 95);
+            panelInstrukcja.Name = "panelInstrukcja";
+            panelInstrukcja.Size = new Size(1088, 495);
+            panelInstrukcja.TabIndex = 4;
             // 
             // panelMenu
             // 
@@ -226,15 +235,6 @@
             btnStronaGlowna.Text = "StronaGlowna";
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
-            // 
-            // panelInstrukcja
-            // 
-            panelInstrukcja.AutoScroll = true;
-            panelInstrukcja.BackColor = SystemColors.ScrollBar;
-            panelInstrukcja.Location = new Point(96, 95);
-            panelInstrukcja.Name = "panelInstrukcja";
-            panelInstrukcja.Size = new Size(1088, 495);
-            panelInstrukcja.TabIndex = 4;
             // 
             // FormMagazyn
             // 

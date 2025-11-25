@@ -17,7 +17,7 @@ namespace MOCbase
         private bool menuVisible = false;
 
         private readonly int menuWidth = 200;
-        private readonly int speed = 15;
+        private readonly int speed = 20;
 
         public SideMenuController(Panel panelMenu, Button btnMenu)
         {
@@ -51,7 +51,7 @@ namespace MOCbase
 
         private void TimerShow_Tick(object? sender, EventArgs e)
         {
-            if (panelMenu.Left < 5)
+            if (panelMenu.Left < 0)
                 panelMenu.Left += speed;
             else
             {

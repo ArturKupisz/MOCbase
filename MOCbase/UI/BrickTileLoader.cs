@@ -11,13 +11,9 @@ namespace MOCbase.UI
 {
     public static class BrickTileLoader
     {
-        public static FlowLayoutPanel LoadBricksInto(Panel container)
+        public static FlowLayoutPanel LoadBricksInto(Panel container, List<Brick> bricks)
         {
-            if (container == null) throw new ArgumentNullException(nameof(container));
-
             container.Controls.Clear();
-
-            var bricks = BrickRepository.GetAllBricks();
 
             FlowLayoutPanel flow = new FlowLayoutPanel
             {
@@ -31,9 +27,7 @@ namespace MOCbase.UI
             flow.BringToFront();
 
             foreach (var brick in bricks)
-            {
                 flow.Controls.Add(CreateBrickTile(brick));
-            }
 
             return flow;
         }
@@ -46,7 +40,6 @@ namespace MOCbase.UI
                 Height = 160,
                 BorderStyle = BorderStyle.FixedSingle,
                 Margin = new Padding(8),
-
                 Name = "brickTile",
                 Tag = "brick-tile"
             };
@@ -128,26 +121,26 @@ namespace MOCbase.UI
             };
 
             btnAddQty.Click += BtnAddQty_Click;
-
             tile.Controls.Add(btnAddQty);
 
             return tile;
         }
+
         private static void BtnAddQty_Click(object? sender, EventArgs e)
         {
             if (sender is Button btn && btn.Tag is int brickId)
             {
                 using FormAddBrickQuantity frm = new FormAddBrickQuantity(brickId);
+
                 frm.QuantityUpdated += () =>
                 {
-                    // znajdź aktualny FormMagazyn i odśwież
                     if (Application.OpenForms["FormMagazyn"] is FormMagazyn mag)
-                    {
                         mag.ReloadBricks();
-                    }
                 };
+
                 frm.ShowDialog();
             }
         }
+
     }
 }

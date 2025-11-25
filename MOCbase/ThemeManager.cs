@@ -125,6 +125,16 @@ namespace MOCbase
                     }
                 }
             }
+            else if (ctrl is TextBox || ctrl is ComboBox)
+            {
+                ctrl.BackColor = IsDarkMode ? Color.FromArgb(50, 50, 50) : Color.White;
+                ctrl.ForeColor = IsDarkMode ? ForeDark : ForeLight;
+
+                if (ctrl is ComboBox cb)
+                {
+                    cb.FlatStyle = FlatStyle.Flat;
+                }
+            }
             else if (ctrl.Name.ToLower().Contains("addqty"))
             {
                 StyleTileButton(ctrl as Button);
