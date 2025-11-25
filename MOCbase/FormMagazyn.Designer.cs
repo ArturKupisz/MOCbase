@@ -107,6 +107,7 @@
             btnAddNewBrick.TabIndex = 3;
             btnAddNewBrick.Text = "Dodaj Nowy Klocek";
             btnAddNewBrick.UseVisualStyleBackColor = true;
+            btnAddNewBrick.Click += btnAddNewBrick_Click;
             // 
             // cmbColorSelect
             // 

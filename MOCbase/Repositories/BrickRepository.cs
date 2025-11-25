@@ -10,6 +10,20 @@ namespace MOCbase.Repositories
 {
     public static class BrickRepository
     {
+        public static bool SerialExists(string serial)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                "SELECT COUNT(*) FROM Bricks WHERE SerialNumber = @sn", conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+
+            long count = (long)cmd.ExecuteScalar();
+            return count > 0;
+        }
+
         public static List<Brick> GetAllBricks()
         {
             var list = new List<Brick>();
@@ -168,5 +182,77 @@ namespace MOCbase.Repositories
 
             return bricks;
         }
+
+        public static int CreateNewBrick(string serial, string color, double weight)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+            INSERT INTO Bricks (SerialNumber, Color, Weight, Picture)
+            VALUES (@sn, @color, @weight, '')
+            RETURNING Brick_id;
+            ", conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+            cmd.Parameters.AddWithValue("@color", color);
+            cmd.Parameters.AddWithValue("@weight", weight);
+
+            object? result = cmd.ExecuteScalar();
+
+            if (result != null && int.TryParse(result.ToString(), out int id))
+                return id;
+
+            return -1;
+        }
+
+        public static Brick? GetBySerialNumber(string serial)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                "SELECT B.Brick_id, B.SerialNumber, B.Color, B.Weight, B.Picture " +
+                "FROM Bricks B WHERE B.SerialNumber = @sn", conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+
+            using var rd = cmd.ExecuteReader();
+            if (rd.Read())
+            {
+                return new Brick
+                {
+                    Id = rd.GetInt32(0),
+                    SerialNumber = rd.GetString(1),
+                    Color = rd.GetString(2),
+                    Weight = rd.GetDouble(3),
+                    PicturePath = rd.IsDBNull(4) ? null : rd.GetString(4)
+                };
+            }
+
+            return null;
+        }
+
+        public static int AddBrick(string serial, string color, double weight, string picturePath)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                "INSERT INTO Bricks (SerialNumber, Color, Weight, Picture) " +
+                "VALUES (@sn, @color, @weight, @pic); SELECT last_insert_rowid();",
+                conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+            cmd.Parameters.AddWithValue("@color", color);
+            cmd.Parameters.AddWithValue("@weight", weight);
+            cmd.Parameters.AddWithValue("@pic", picturePath);
+
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        
+
+
     }
 }

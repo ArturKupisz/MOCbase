@@ -96,6 +96,17 @@ namespace MOCbase
                 Application.Exit();
             }
         }
+        private void btnAddNewBrick_Click(object sender, EventArgs e)
+        {
+            FormAddNewBrick frm = new FormAddNewBrick();
+
+            frm.BrickCreated += () =>
+            {
+                ReloadBricks();
+            };
+
+            frm.ShowDialog();
+        }
 
         // Dalej są filtry
 
