@@ -14,13 +14,14 @@ namespace MOCbase
 
             try
             {
-                // Spróbuj ścieżkę bezwzględną (jeśli plik w folderze app -> BaseDirectory)
                 string full = path;
+
                 if (!File.Exists(full))
-                {
-                    // spróbuj szukać w katalogu aplikacji
                     full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-                }
+
+                if (!File.Exists(full))
+                    full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Path.GetFileName(path));
+
                 if (!File.Exists(full)) return null;
 
                 using var fs = new FileStream(full, FileMode.Open, FileAccess.Read);
