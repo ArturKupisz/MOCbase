@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MOCbase.Repositories;
+using MOCbase.UI;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -28,6 +30,8 @@ namespace MOCbase
             sideMenu.AttachAutoClose(btnOptions);
             sideMenu.AttachAutoClose(btnExit);
             sideMenu.AttachAutoClose(btnTop);
+
+            LoadProjects();
         }
         public string FormName => "FormProjekty";
 
@@ -63,6 +67,13 @@ namespace MOCbase
             {
                 Application.Exit();
             }
+        }
+
+        private void LoadProjects()
+        {
+            var projects = ProjectRepository.GetAll();
+            ProjectTileLoader.LoadProjectsInto(panelInstrukcja, projects);
+            ThemeManager.ApplyTheme(this);
         }
     }
 }

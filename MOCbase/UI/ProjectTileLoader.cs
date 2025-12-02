@@ -1,0 +1,118 @@
+﻿using MOCbase.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MOCbase.UI
+{
+    public static class ProjectTileLoader
+    {
+        public static FlowLayoutPanel LoadProjectsInto(Panel container, List<Project> projects)
+        {
+            container.Controls.Clear();
+
+            FlowLayoutPanel flow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoScroll = true,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                Padding = new Padding(10),
+                Width = container.Width - 20,
+                Height = container.Height - 20,
+            };
+
+            container.Controls.Add(flow);
+
+            foreach (var p in projects)
+                flow.Controls.Add(CreateProjectTile(p));
+
+            return flow;
+        }
+
+        private static Panel CreateProjectTile(Project p)
+        {
+            Panel tile = new Panel
+            {
+                Height = 180,
+                Width = 1020,
+                BorderStyle = BorderStyle.FixedSingle,
+                Margin = new Padding(6),
+                Tag = "project-tile",
+                Name = "projectTile"
+            };
+
+            PictureBox pic = new PictureBox
+            {
+                Width = 130,
+                Height = 130,
+                Left = 10,
+                Top = 15,
+                SizeMode = PictureBoxSizeMode.Zoom
+            };
+
+            var img = ImageHelper.LoadImageFromPath(p.PicturePath);
+            if (img != null)
+                pic.Image = img;
+
+            tile.Controls.Add(pic);
+
+            tile.Controls.Add(new Label
+            {
+                Text = p.Name,
+                Left = 150,
+                Top = 10,
+                Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                Width = 300
+            });
+
+            tile.Controls.Add(new Label
+            {
+                Text = p.Description,
+                Left = 150,
+                Top = 40,
+                Width = 400
+            });
+
+            Label lblStatus = new Label
+            {
+                Text = p.Status == "Finished" ? "Skończony" : "W trakcie",
+                ForeColor = p.Status == "Finished" ? Color.LimeGreen : Color.Orange,
+                Left = 150,
+                Top = 70,
+                Width = 200
+            };
+            tile.Controls.Add(lblStatus);
+
+            Button btnOpen = new Button
+            {
+                Text = "Otwórz projekt",
+                Left = 550,
+                Top = 25,
+                Width = 150,
+                Height = 30
+            };
+            btnOpen.Click += (s, e) => MessageBox.Show("Otwieranie projektu...");
+            tile.Controls.Add(btnOpen);
+
+            if (p.Status != "Finished")
+            {
+                Button btnEdit = new Button
+                {
+                    Text = "Edytuj",
+                    Left = 550,
+                    Top = 65,
+                    Width = 150,
+                    Height = 30,
+                    Name = "btnEditProject"
+                };
+                btnEdit.Click += (s, e) => MessageBox.Show("Edytor projektu jeszcze nie zaimplementowany!");
+                tile.Controls.Add(btnEdit);
+            }
+
+            return tile;
+        }
+    }
+}

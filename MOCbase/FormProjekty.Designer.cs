@@ -40,7 +40,9 @@
             btnMagazyn = new Button();
             btnProjekty = new Button();
             btnStronaGlowna = new Button();
+            panelInstrukcja = new Panel();
             panelHeader.SuspendLayout();
+            panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
             SuspendLayout();
             // 
@@ -95,6 +97,7 @@
             // 
             // panelScroll
             // 
+            panelScroll.Controls.Add(panelInstrukcja);
             panelScroll.Dock = DockStyle.Fill;
             panelScroll.Location = new Point(0, 126);
             panelScroll.Name = "panelScroll";
@@ -180,6 +183,14 @@
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 
+            // panelInstrukcja
+            // 
+            panelInstrukcja.BackColor = SystemColors.ScrollBar;
+            panelInstrukcja.Location = new Point(96, 95);
+            panelInstrukcja.Name = "panelInstrukcja";
+            panelInstrukcja.Size = new Size(1088, 495);
+            panelInstrukcja.TabIndex = 0;
+            // 
             // FormProjekty
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -193,6 +204,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MOCbase";
             panelHeader.ResumeLayout(false);
+            panelScroll.ResumeLayout(false);
             panelMenu.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -211,5 +223,6 @@
         private Button btnProjekty;
         private Button btnStronaGlowna;
         private Button btnTop;
+        private Panel panelInstrukcja;
     }
 }

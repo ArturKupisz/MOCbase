@@ -139,6 +139,19 @@ namespace MOCbase
             {
                 StyleTileButton(ctrl as Button);
             }
+            else if (ctrl.Tag?.ToString() == "project-tile")
+            {
+                ctrl.BackColor = IsDarkMode ? TileDark : TileLight;
+                ctrl.ForeColor = IsDarkMode ? ForeDark : ForeLight;
+
+                foreach (Control c in ctrl.Controls)
+                {
+                    if (c is PictureBox)
+                        c.BackColor = IsDarkMode ? PictureBackDark : PictureBackLight;
+                    else
+                        c.ForeColor = IsDarkMode ? ForeDark : ForeLight;
+                }
+            }
 
 
 
