@@ -114,6 +114,7 @@ namespace MOCbase
         {
             cmbCategorySelect.Items.Clear();
             cmbCategorySelect.Items.Add("Wszystkie");
+            cmbCategorySelect.Items.Add("Custom");
 
             using var conn = Database.GetConnection();
             conn.Open();

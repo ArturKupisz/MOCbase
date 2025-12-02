@@ -120,6 +120,23 @@ namespace MOCbase.UI
                 Name = "btnAddQty"
             };
 
+            if (brick.Category != null && brick.Category.Equals("CUSTOM", StringComparison.OrdinalIgnoreCase))
+            {
+                Button btnEdit = new Button
+                {
+                    Text = "Edytuj",
+                    Width = 120,
+                    Height = 28,
+                    Left = x + 130,
+                    Top = 120,
+                    Tag = brick.Id,
+                    Name = "editBrickBtn"
+                };
+
+                btnEdit.Click += BtnEdit_Click;
+                tile.Controls.Add(btnEdit);
+            }
+
             btnAddQty.Click += BtnAddQty_Click;
             tile.Controls.Add(btnAddQty);
 
@@ -136,6 +153,21 @@ namespace MOCbase.UI
                 {
                     if (Application.OpenForms["FormMagazyn"] is FormMagazyn mag)
                         mag.ReloadBricks();
+                };
+
+                frm.ShowDialog();
+            }
+        }
+
+        private static void BtnEdit_Click(object? sender, EventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is int brickId)
+            {
+                using FormEditBrick frm = new FormEditBrick(brickId);
+                frm.BrickUpdated += () =>
+                {
+                    if (Application.OpenForms["FormMagazyn"] is FormMagazyn fm)
+                        fm.ReloadBricks();
                 };
 
                 frm.ShowDialog();

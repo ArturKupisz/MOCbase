@@ -42,7 +42,7 @@
             // 
             // txtSerial
             // 
-            txtSerial.Location = new Point(148, 176);
+            txtSerial.Location = new Point(153, 202);
             txtSerial.MaxLength = 50;
             txtSerial.Name = "txtSerial";
             txtSerial.Size = new Size(100, 23);
@@ -50,14 +50,14 @@
             // 
             // txtColor
             // 
-            txtColor.Location = new Point(148, 214);
+            txtColor.Location = new Point(153, 241);
             txtColor.Name = "txtColor";
             txtColor.Size = new Size(100, 23);
             txtColor.TabIndex = 1;
             // 
             // txtWeight
             // 
-            txtWeight.Location = new Point(148, 253);
+            txtWeight.Location = new Point(153, 279);
             txtWeight.Name = "txtWeight";
             txtWeight.Size = new Size(100, 23);
             txtWeight.TabIndex = 2;
@@ -65,7 +65,7 @@
             // lblSerial
             // 
             lblSerial.AutoSize = true;
-            lblSerial.Location = new Point(11, 179);
+            lblSerial.Location = new Point(12, 205);
             lblSerial.Name = "lblSerial";
             lblSerial.Size = new Size(118, 15);
             lblSerial.TabIndex = 3;
@@ -74,7 +74,7 @@
             // lblColor
             // 
             lblColor.AutoSize = true;
-            lblColor.Location = new Point(59, 217);
+            lblColor.Location = new Point(61, 244);
             lblColor.Name = "lblColor";
             lblColor.Size = new Size(68, 15);
             lblColor.TabIndex = 4;
@@ -83,7 +83,7 @@
             // lblWeight
             // 
             lblWeight.AutoSize = true;
-            lblWeight.Location = new Point(59, 256);
+            lblWeight.Location = new Point(59, 279);
             lblWeight.Name = "lblWeight";
             lblWeight.Size = new Size(88, 15);
             lblWeight.TabIndex = 5;
@@ -101,9 +101,9 @@
             // 
             // btnChooseImage
             // 
-            btnChooseImage.Location = new Point(264, 110);
+            btnChooseImage.Location = new Point(125, 148);
             btnChooseImage.Name = "btnChooseImage";
-            btnChooseImage.Size = new Size(75, 23);
+            btnChooseImage.Size = new Size(149, 23);
             btnChooseImage.TabIndex = 7;
             btnChooseImage.Text = "Dodaj Zdjęcie";
             btnChooseImage.UseVisualStyleBackColor = true;
@@ -135,7 +135,7 @@
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "FormAddNewBrick";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormAddNewBrick";
+            Text = "MOCbase";
             ((System.ComponentModel.ISupportInitialize)picPreview).EndInit();
             ResumeLayout(false);
             PerformLayout();

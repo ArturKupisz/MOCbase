@@ -135,7 +135,7 @@ namespace MOCbase
                     cb.FlatStyle = FlatStyle.Flat;
                 }
             }
-            else if (ctrl.Name.ToLower().Contains("addqty"))
+            else if (ctrl.Name.ToLower().Contains("addqty") || ctrl.Name.ToLower().Contains("editbrick"))
             {
                 StyleTileButton(ctrl as Button);
             }

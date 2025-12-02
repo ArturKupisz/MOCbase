@@ -251,7 +251,26 @@ namespace MOCbase.Repositories
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
-        
+        public static void UpdateBrick(int id, string serial, string color, double weight, string picture)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                @"UPDATE Bricks 
+          SET SerialNumber = @sn, Color = @color, Weight = @weight, Picture = @pic 
+          WHERE Brick_id = @id", conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+            cmd.Parameters.AddWithValue("@color", color);
+            cmd.Parameters.AddWithValue("@weight", weight);
+            cmd.Parameters.AddWithValue("@pic", picture);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            cmd.ExecuteNonQuery();
+        }
+
+
 
 
     }
