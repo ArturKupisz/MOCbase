@@ -58,13 +58,13 @@ namespace MOCbase
 
             if (newSerial != brick.SerialNumber && BrickRepository.SerialExists(newSerial))
             {
-                MessageBox.Show("Ten numer seryjny jest już zajęty!");
+                MessageBox.Show("This serial number is already taken!");
                 return;
             }
 
             if (!double.TryParse(txtWeight.Text, out double newWeight))
             {
-                MessageBox.Show("Podaj poprawną wagę.");
+                MessageBox.Show("Enter proper weight.");
                 return;
             }
 
@@ -75,7 +75,7 @@ namespace MOCbase
 
             BrickRepository.UpdateBrick(brick.Id, newSerial, newColor, newWeight, picturePath);
 
-            MessageBox.Show("Zaktualizowano klocek!");
+            MessageBox.Show("Brick updated!");
             BrickUpdated?.Invoke();
             Close();
         }

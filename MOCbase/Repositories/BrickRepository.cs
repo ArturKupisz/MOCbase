@@ -176,7 +176,7 @@ namespace MOCbase.Repositories
                     Weight = reader.GetDouble(3),
                     PicturePath = reader.IsDBNull(4) ? null : reader.GetString(4),
                     Quantity = reader.GetInt32(5),
-                    Category = reader.IsDBNull(6) ? "Brak kategorii" : reader.GetString(6)
+                    Category = reader.IsDBNull(6) ? "No category" : reader.GetString(6)
                 });
             }
 

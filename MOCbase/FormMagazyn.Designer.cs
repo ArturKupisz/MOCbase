@@ -179,7 +179,7 @@
             btnOptions.Name = "btnOptions";
             btnOptions.Size = new Size(143, 34);
             btnOptions.TabIndex = 5;
-            btnOptions.Text = "Opcje";
+            btnOptions.Text = "Options";
             btnOptions.UseVisualStyleBackColor = true;
             btnOptions.Click += btnOptions_Click;
             // 
@@ -190,7 +190,7 @@
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(143, 34);
             btnExit.TabIndex = 4;
-            btnExit.Text = "Wyjdź";
+            btnExit.Text = "Exit";
             btnExit.UseVisualStyleBackColor = true;
             btnExit.Click += btnExit_Click;
             // 
@@ -201,7 +201,7 @@
             btnStatystyki.Name = "btnStatystyki";
             btnStatystyki.Size = new Size(143, 34);
             btnStatystyki.TabIndex = 3;
-            btnStatystyki.Text = "Statystyki";
+            btnStatystyki.Text = "Statistics";
             btnStatystyki.UseVisualStyleBackColor = true;
             btnStatystyki.Click += btnStatystyki_Click;
             // 
@@ -212,7 +212,7 @@
             btnMagazyn.Name = "btnMagazyn";
             btnMagazyn.Size = new Size(143, 34);
             btnMagazyn.TabIndex = 2;
-            btnMagazyn.Text = "Magazyn";
+            btnMagazyn.Text = "Repository";
             btnMagazyn.UseVisualStyleBackColor = true;
             btnMagazyn.Click += btnKolekcja_Click;
             // 
@@ -223,7 +223,7 @@
             btnProjekty.Name = "btnProjekty";
             btnProjekty.Size = new Size(143, 34);
             btnProjekty.TabIndex = 1;
-            btnProjekty.Text = "Projekty";
+            btnProjekty.Text = "Projects";
             btnProjekty.UseVisualStyleBackColor = true;
             btnProjekty.Click += btnProjekty_Click;
             // 
@@ -234,7 +234,7 @@
             btnStronaGlowna.Name = "btnStronaGlowna";
             btnStronaGlowna.Size = new Size(143, 34);
             btnStronaGlowna.TabIndex = 0;
-            btnStronaGlowna.Text = "StronaGlowna";
+            btnStronaGlowna.Text = "Home Page";
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 

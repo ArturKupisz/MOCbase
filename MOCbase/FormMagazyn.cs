@@ -90,7 +90,7 @@ namespace MOCbase
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Czy Napewno chcesz wyłączyć aplikacje?", "", MessageBoxButtons.YesNo);
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want to close the app?", "", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
                 Application.Exit();
@@ -113,7 +113,7 @@ namespace MOCbase
         private void LoadCategories()
         {
             cmbCategorySelect.Items.Clear();
-            cmbCategorySelect.Items.Add("Wszystkie");
+            cmbCategorySelect.Items.Add("All");
             cmbCategorySelect.Items.Add("Custom");
 
             using var conn = Database.GetConnection();
@@ -137,7 +137,7 @@ namespace MOCbase
         private void LoadColors()
         {
             cmbColorSelect.Items.Clear();
-            cmbColorSelect.Items.Add("Wszystkie");
+            cmbColorSelect.Items.Add("All");
 
             using var conn = Database.GetConnection();
             conn.Open();
