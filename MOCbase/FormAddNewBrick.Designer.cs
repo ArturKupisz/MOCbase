@@ -67,27 +67,28 @@
             lblSerial.AutoSize = true;
             lblSerial.Location = new Point(12, 205);
             lblSerial.Name = "lblSerial";
-            lblSerial.Size = new Size(118, 15);
+            lblSerial.Size = new Size(112, 15);
             lblSerial.TabIndex = 3;
-            lblSerial.Text = "Podaj Numer Seryjny";
+            lblSerial.Text = "Enter Serial Number";
             // 
             // lblColor
             // 
             lblColor.AutoSize = true;
             lblColor.Location = new Point(61, 244);
             lblColor.Name = "lblColor";
-            lblColor.Size = new Size(68, 15);
+            lblColor.Size = new Size(66, 15);
             lblColor.TabIndex = 4;
-            lblColor.Text = "Podaj Kolor";
+            lblColor.Text = "Enter Color";
+            lblColor.Click += lblColor_Click;
             // 
             // lblWeight
             // 
             lblWeight.AutoSize = true;
-            lblWeight.Location = new Point(59, 279);
+            lblWeight.Location = new Point(34, 282);
             lblWeight.Name = "lblWeight";
-            lblWeight.Size = new Size(88, 15);
+            lblWeight.Size = new Size(93, 15);
             lblWeight.TabIndex = 5;
-            lblWeight.Text = "Podaj Wagę (g)";
+            lblWeight.Text = "Enter Weight (g)";
             // 
             // btnCreate
             // 
@@ -95,7 +96,7 @@
             btnCreate.Name = "btnCreate";
             btnCreate.Size = new Size(133, 23);
             btnCreate.TabIndex = 6;
-            btnCreate.Text = "Utwórz Klocek";
+            btnCreate.Text = "Add Brick";
             btnCreate.UseVisualStyleBackColor = true;
             btnCreate.Click += btnCreate_Click;
             // 
@@ -105,7 +106,7 @@
             btnChooseImage.Name = "btnChooseImage";
             btnChooseImage.Size = new Size(149, 23);
             btnChooseImage.TabIndex = 7;
-            btnChooseImage.Text = "Dodaj Zdjęcie";
+            btnChooseImage.Text = "Choose a Picture";
             btnChooseImage.UseVisualStyleBackColor = true;
             btnChooseImage.Click += btnChooseImage_Click;
             // 

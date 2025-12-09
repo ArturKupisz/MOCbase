@@ -78,7 +78,7 @@ namespace MOCbase.UI
                 Top = 34,
                 Width = 180,
                 Height = 20,
-                Text = $"Kategoria: {brick.Category}"
+                Text = $"Category: {brick.Category}"
             });
 
             tile.Controls.Add(new Label
@@ -87,7 +87,7 @@ namespace MOCbase.UI
                 Top = 54,
                 Width = 180,
                 Height = 20,
-                Text = $"Kolor: {brick.Color}"
+                Text = $"Color: {brick.Color}"
             });
 
             tile.Controls.Add(new Label
@@ -96,25 +96,25 @@ namespace MOCbase.UI
                 Top = 74,
                 Width = 180,
                 Height = 20,
-                Text = $"Waga: {brick.Weight}g"
+                Text = $"Weight: {brick.Weight}g"
             });
 
             tile.Controls.Add(new Label
             {
-                Left = x + 125,
+                Left = x + 100,
                 Top = 94,
                 Width = 180,
                 Height = 20,
-                Text = $"Ilość: {brick.Quantity}",
+                Text = $"Quantity: {brick.Quantity}",
                 Font = new Font("Segoe UI", 10, FontStyle.Bold)
             });
 
             Button btnAddQty = new Button
             {
-                Text = "Dodaj ilość",
+                Text = "Add quantity",
                 Width = 120,
                 Height = 28,
-                Left = x,
+                Left = x+66,
                 Top = 120,
                 Tag = brick.Id,
                 Name = "btnAddQty"
@@ -124,10 +124,10 @@ namespace MOCbase.UI
             {
                 Button btnEdit = new Button
                 {
-                    Text = "Edytuj",
+                    Text = "Edit",
                     Width = 120,
                     Height = 28,
-                    Left = x + 130,
+                    Left = x - 106,
                     Top = 120,
                     Tag = brick.Id,
                     Name = "editBrickBtn"

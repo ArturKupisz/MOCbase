@@ -33,6 +33,7 @@
             btnMenu = new Button();
             label2 = new Label();
             panelScroll = new Panel();
+            panelInstrukcja = new Panel();
             panelMenu = new Panel();
             btnOptions = new Button();
             btnExit = new Button();
@@ -40,7 +41,6 @@
             btnMagazyn = new Button();
             btnProjekty = new Button();
             btnStronaGlowna = new Button();
-            panelInstrukcja = new Panel();
             panelHeader.SuspendLayout();
             panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
@@ -92,7 +92,7 @@
             label2.Name = "label2";
             label2.Size = new Size(1284, 126);
             label2.TabIndex = 0;
-            label2.Text = "Projekty";
+            label2.Text = "Projects";
             label2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelScroll
@@ -103,6 +103,14 @@
             panelScroll.Name = "panelScroll";
             panelScroll.Size = new Size(1284, 635);
             panelScroll.TabIndex = 1;
+            // 
+            // panelInstrukcja
+            // 
+            panelInstrukcja.BackColor = SystemColors.ScrollBar;
+            panelInstrukcja.Location = new Point(96, 95);
+            panelInstrukcja.Name = "panelInstrukcja";
+            panelInstrukcja.Size = new Size(1088, 495);
+            panelInstrukcja.TabIndex = 0;
             // 
             // panelMenu
             // 
@@ -182,14 +190,6 @@
             btnStronaGlowna.Text = "StronaGlowna";
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
-            // 
-            // panelInstrukcja
-            // 
-            panelInstrukcja.BackColor = SystemColors.ScrollBar;
-            panelInstrukcja.Location = new Point(96, 95);
-            panelInstrukcja.Name = "panelInstrukcja";
-            panelInstrukcja.Size = new Size(1088, 495);
-            panelInstrukcja.TabIndex = 0;
             // 
             // FormProjekty
             // 

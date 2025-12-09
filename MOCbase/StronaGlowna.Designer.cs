@@ -90,7 +90,7 @@
             btnMenu.ForeColor = Color.White;
             btnMenu.Location = new Point(3, 3);
             btnMenu.Name = "btnMenu";
-            btnMenu.Size = new Size(50, 50);
+            btnMenu.Size = new Size(53, 50);
             btnMenu.TabIndex = 1;
             btnMenu.Text = "☰";
             btnMenu.UseVisualStyleBackColor = false;
@@ -173,9 +173,9 @@
             btnStatystyki.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 238);
             btnStatystyki.Location = new Point(760, 30);
             btnStatystyki.Name = "btnStatystyki";
-            btnStatystyki.Size = new Size(160, 50);
+            btnStatystyki.Size = new Size(162, 50);
             btnStatystyki.TabIndex = 2;
-            btnStatystyki.Text = "Statystyki";
+            btnStatystyki.Text = "Statistics";
             btnStatystyki.UseVisualStyleBackColor = false;
             btnStatystyki.Click += btnStatystyki_Click;
             // 
@@ -190,7 +190,7 @@
             btnMagazyn.Name = "btnMagazyn";
             btnMagazyn.Size = new Size(160, 50);
             btnMagazyn.TabIndex = 1;
-            btnMagazyn.Text = "Magazyn";
+            btnMagazyn.Text = "Repository";
             btnMagazyn.UseVisualStyleBackColor = false;
             btnMagazyn.Click += btnKolekcja_Click;
             // 
@@ -205,7 +205,7 @@
             btnProjekty.Name = "btnProjekty";
             btnProjekty.Size = new Size(160, 50);
             btnProjekty.TabIndex = 0;
-            btnProjekty.Text = "Projekty";
+            btnProjekty.Text = "Projects";
             btnProjekty.UseVisualStyleBackColor = false;
             btnProjekty.Click += btnProjekty_Click;
             // 

@@ -96,8 +96,9 @@
             label1.Name = "label1";
             label1.Size = new Size(1284, 100);
             label1.TabIndex = 0;
-            label1.Text = "Magazyn";
+            label1.Text = "Repository";
             label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.Click += label1_Click;
             // 
             // btnAddNewBrick
             // 
@@ -105,7 +106,7 @@
             btnAddNewBrick.Name = "btnAddNewBrick";
             btnAddNewBrick.Size = new Size(152, 23);
             btnAddNewBrick.TabIndex = 3;
-            btnAddNewBrick.Text = "Dodaj Nowy Klocek";
+            btnAddNewBrick.Text = "Add New Brick";
             btnAddNewBrick.UseVisualStyleBackColor = true;
             btnAddNewBrick.Click += btnAddNewBrick_Click;
             // 
@@ -116,7 +117,7 @@
             cmbColorSelect.Name = "cmbColorSelect";
             cmbColorSelect.Size = new Size(154, 23);
             cmbColorSelect.TabIndex = 2;
-            cmbColorSelect.Text = "Wybierz Kolor";
+            cmbColorSelect.Text = "Choose Color";
             // 
             // cmbCategorySelect
             // 
@@ -125,13 +126,13 @@
             cmbCategorySelect.Name = "cmbCategorySelect";
             cmbCategorySelect.Size = new Size(146, 23);
             cmbCategorySelect.TabIndex = 1;
-            cmbCategorySelect.Text = "Wybierz Kategorie";
+            cmbCategorySelect.Text = "Choose Category";
             // 
             // txtBoxSearch
             // 
             txtBoxSearch.Location = new Point(187, 27);
             txtBoxSearch.Name = "txtBoxSearch";
-            txtBoxSearch.PlaceholderText = "Wpisz Numer Seryjny";
+            txtBoxSearch.PlaceholderText = "Enter Serial Number";
             txtBoxSearch.Size = new Size(210, 23);
             txtBoxSearch.TabIndex = 0;
             // 

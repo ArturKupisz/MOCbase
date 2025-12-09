@@ -102,6 +102,9 @@ namespace MOCbase
             }
         }
 
+        private void lblColor_Click(object sender, EventArgs e)
+        {
 
+        }
     }
 }

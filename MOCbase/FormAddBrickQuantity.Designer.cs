@@ -40,9 +40,9 @@
             chkByWeight.AutoSize = true;
             chkByWeight.Location = new Point(130, 123);
             chkByWeight.Name = "chkByWeight";
-            chkByWeight.Size = new Size(110, 19);
+            chkByWeight.Size = new Size(103, 19);
             chkByWeight.TabIndex = 0;
-            chkByWeight.Text = "Dodaj po wadzę";
+            chkByWeight.Text = "Add by weight";
             chkByWeight.UseVisualStyleBackColor = true;
             chkByWeight.CheckedChanged += chkByWeight_CheckedChanged;
             // 
@@ -51,9 +51,9 @@
             lblMode.AutoSize = true;
             lblMode.Location = new Point(130, 30);
             lblMode.Name = "lblMode";
-            lblMode.Size = new Size(103, 15);
+            lblMode.Size = new Size(128, 15);
             lblMode.TabIndex = 1;
-            lblMode.Text = "Podaj Ilość / wagę";
+            lblMode.Text = "Enter quantity / weight";
             // 
             // txtValue
             // 
@@ -69,7 +69,7 @@
             btnOK.Name = "btnOK";
             btnOK.Size = new Size(201, 23);
             btnOK.TabIndex = 3;
-            btnOK.Text = "Przypisz Klocki";
+            btnOK.Text = "Assign Bricks";
             btnOK.UseVisualStyleBackColor = true;
             btnOK.Click += btnOK_Click;
             // 

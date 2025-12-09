@@ -51,7 +51,7 @@
             btnChooseImage.Name = "btnChooseImage";
             btnChooseImage.Size = new Size(144, 23);
             btnChooseImage.TabIndex = 1;
-            btnChooseImage.Text = "Wybierz zdjęcie";
+            btnChooseImage.Text = "Choose a picture";
             btnChooseImage.UseVisualStyleBackColor = true;
             btnChooseImage.Click += btnChooseImage_Click;
             // 
@@ -82,7 +82,7 @@
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(120, 23);
             btnSave.TabIndex = 5;
-            btnSave.Text = "Zapisz";
+            btnSave.Text = "Save Changes";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
             // 

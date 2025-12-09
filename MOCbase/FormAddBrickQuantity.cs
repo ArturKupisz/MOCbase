@@ -24,13 +24,13 @@ namespace MOCbase
 
             ThemeManager.ApplyTheme(this);
 
-            lblMode.Text = "Podaj ilość:";
+            lblMode.Text = "Enter quantity:";
             
             UpdatePreview();
         }
         private void chkByWeight_CheckedChanged(object sender, EventArgs e)
         {
-            lblMode.Text = chkByWeight.Checked ? "Podaj wagę:" : "Podaj ilość:";
+            lblMode.Text = chkByWeight.Checked ? "Enter the weight:" : "Enter quantity:";
             UpdatePreview();
         }
 
@@ -45,7 +45,7 @@ namespace MOCbase
                     double grams = WeightConverter.ToGrams(txtValue.Text);
                     if (grams <= 0)
                     {
-                        MessageBox.Show("Waga musi być większa od 0.");
+                        MessageBox.Show("Weight must be greater than 0.");
                         return;
                     }
 
@@ -53,7 +53,7 @@ namespace MOCbase
 
                     if (qtyToAdd <= 0)
                     {
-                        MessageBox.Show("Podana waga jest zbyt mała.");
+                        MessageBox.Show("The given weight is too low.");
                         return;
                     }
                 }
@@ -67,7 +67,7 @@ namespace MOCbase
             {
                 if (!int.TryParse(txtValue.Text, out qtyToAdd) || qtyToAdd <= 0)
                 {
-                    MessageBox.Show("Podaj poprawną ilość.");
+                    MessageBox.Show("Please enter the correct quantity.");
                     return;
                 }
             }
@@ -99,7 +99,7 @@ namespace MOCbase
 
                 if (grams <= 0)
                 {
-                    lblPreview.Text = "Podana waga jest niepoprawna.";
+                    lblPreview.Text = "The weight given is incorrect.";
                     return;
                 }
 
@@ -108,7 +108,7 @@ namespace MOCbase
 
                 if (qty <= 0)
                 {
-                    lblPreview.Text = "Za mało, aby stworzyć 1 sztukę.";
+                    lblPreview.Text = "Not enough to make 1 piece.";
                     return;
                 }
 
@@ -116,7 +116,7 @@ namespace MOCbase
             }
             catch
             {
-                lblPreview.Text = "Nieprawidłowa wartość.";
+                lblPreview.Text = "Invalid value.";
             }
         }
 

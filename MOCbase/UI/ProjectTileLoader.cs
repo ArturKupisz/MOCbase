@@ -88,7 +88,7 @@ namespace MOCbase.UI
 
             Button btnOpen = new Button
             {
-                Text = "Otwórz projekt",
+                Text = "Open project",
                 Left = 550,
                 Top = 25,
                 Width = 150,
@@ -101,7 +101,7 @@ namespace MOCbase.UI
             {
                 Button btnEdit = new Button
                 {
-                    Text = "Edytuj",
+                    Text = "Edit",
                     Left = 550,
                     Top = 65,
                     Width = 150,
