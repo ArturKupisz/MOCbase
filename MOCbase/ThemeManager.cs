@@ -102,6 +102,12 @@ namespace MOCbase
                         StyleMenuButton(btn);
                 }
             }
+            else if (name.Contains("btnaddnewbrick"))
+            {
+                ctrl.BackColor = IsDarkMode ? TileButtonDark : TileButtonLight;
+                ctrl.ForeColor = IsDarkMode ? TileButtonLight : TileButtonDark;
+
+            }
             else if (ctrl.Name.Contains("tile") || ctrl.Tag?.ToString() == "brick-tile")
             {
                 ctrl.BackColor = IsDarkMode ? TileDark : TileLight;

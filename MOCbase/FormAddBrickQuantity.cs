@@ -112,7 +112,7 @@ namespace MOCbase
                     return;
                 }
 
-                lblPreview.Text = $"≈ {qty} szt.";
+                lblPreview.Text = $"≈ {qty} pcs.";
             }
             catch
             {
