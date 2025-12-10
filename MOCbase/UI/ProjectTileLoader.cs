@@ -94,7 +94,11 @@ namespace MOCbase.UI
                 Width = 150,
                 Height = 30
             };
-            btnOpen.Click += (s, e) => MessageBox.Show("Otwieranie projektu...");
+            btnOpen.Click += (s, e) =>
+            {
+                FormProjectPreview preview = new FormProjectPreview(p.Id);
+                preview.Show();
+            };
             tile.Controls.Add(btnOpen);
 
             if (p.Status != "Finished")
