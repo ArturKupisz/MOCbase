@@ -99,5 +99,83 @@ namespace MOCbase.Repositories
             return list;
         }
 
+        public static void IncreaseBrickQty(int projectId, string serial, int qty)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            // pobierz ID klocka po serialu
+            int brickId = -1;
+
+            using (var cmd = new SQLiteCommand(
+                "SELECT Brick_id FROM Bricks WHERE SerialNumber = @sn", conn))
+            {
+                cmd.Parameters.AddWithValue("@sn", serial);
+                var result = cmd.ExecuteScalar();
+                if (result == null) return;
+
+                brickId = Convert.ToInt32(result);
+            }
+
+            // Aktualizacja ilości
+            using (var cmd2 = new SQLiteCommand(
+                @"UPDATE ProjectBricks 
+          SET RequiredQty = RequiredQty + @q 
+          WHERE Project_id = @pid AND Brick_id = @bid", conn))
+            {
+                cmd2.Parameters.AddWithValue("@q", qty);
+                cmd2.Parameters.AddWithValue("@pid", projectId);
+                cmd2.Parameters.AddWithValue("@bid", brickId);
+                cmd2.ExecuteNonQuery();
+            }
+        }
+
+        public static void UpdateProject(Project p)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                @"UPDATE Project 
+          SET Name = @n, 
+              Description = @d, 
+              Status = @s, 
+              Image = @img
+          WHERE Project_id = @id", conn);
+
+            cmd.Parameters.AddWithValue("@n", p.Name);
+            cmd.Parameters.AddWithValue("@d", p.Description);
+            cmd.Parameters.AddWithValue("@s", p.Status);
+            cmd.Parameters.AddWithValue("@img", p.PicturePath ?? "");
+            cmd.Parameters.AddWithValue("@id", p.Id);
+
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void AddBrickToProject(int projectId, string serial, int qty)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            int brickId = -1;
+
+            using (var cmd = new SQLiteCommand(
+                "SELECT Brick_id FROM Bricks WHERE SerialNumber = @sn", conn))
+            {
+                cmd.Parameters.AddWithValue("@sn", serial);
+                brickId = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+
+            using (var cmd2 = new SQLiteCommand(
+                @"INSERT INTO ProjectBricks (Project_id, Brick_id, RequiredQty, AssignedQty)
+          VALUES (@pid, @bid, @q, 0)", conn))
+            {
+                cmd2.Parameters.AddWithValue("@pid", projectId);
+                cmd2.Parameters.AddWithValue("@bid", brickId);
+                cmd2.Parameters.AddWithValue("@q", qty);
+                cmd2.ExecuteNonQuery();
+            }
+        }
+
     }
 }

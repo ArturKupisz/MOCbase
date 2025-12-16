@@ -162,9 +162,18 @@ namespace MOCbase
             {
                 Left = 400,
                 Top = 10,
-                Width = 100,
+                Width = 200,
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Text = $"Ilość: {b.Quantity}"
+                Text = $"Ilość Wymagana: {b.Quantity}"
+            });
+
+            row.Controls.Add(new Label
+            {
+                Left = 610,
+                Top = 10,
+                Width = 250,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                Text = $"Ilość Przypisana:"
             });
 
             return row;

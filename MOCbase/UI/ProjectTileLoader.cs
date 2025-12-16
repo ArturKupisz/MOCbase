@@ -1,4 +1,5 @@
 ﻿using MOCbase.Models;
+using MOCbase.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace MOCbase.UI
 {
     public static class ProjectTileLoader
     {
-        public static FlowLayoutPanel LoadProjectsInto(Panel container, List<Project> projects)
+        public static FlowLayoutPanel LoadProjectsInto(FormProjekty parentForm, Panel container, List<Project> projects)
         {
             container.Controls.Clear();
 
@@ -27,12 +28,12 @@ namespace MOCbase.UI
             container.Controls.Add(flow);
 
             foreach (var p in projects)
-                flow.Controls.Add(CreateProjectTile(p));
+                flow.Controls.Add(CreateProjectTile(parentForm, p));
 
             return flow;
         }
 
-        private static Panel CreateProjectTile(Project p)
+        private static Panel CreateProjectTile(FormProjekty parentForm, Project p)
         {
             Panel tile = new Panel
             {
@@ -112,11 +113,26 @@ namespace MOCbase.UI
                     Height = 30,
                     Name = "btnEditProject"
                 };
-                btnEdit.Click += (s, e) => MessageBox.Show("Edytor projektu jeszcze nie zaimplementowany!");
+
+                btnEdit.Click += (s, e) =>
+                {
+                    var frm = new FormProjectEdit(p.Id);
+                    frm.ProjectUpdated += () =>
+                    {
+                        // ODSWIEZAMY LISTE PROJEKTÓW
+                        parentForm.Invoke(new Action(() =>
+                        {
+                            parentForm.LoadProjects();
+                        }));
+                    };
+                    frm.ShowDialog();
+                };
+
                 tile.Controls.Add(btnEdit);
             }
 
             return tile;
         }
+
     }
 }

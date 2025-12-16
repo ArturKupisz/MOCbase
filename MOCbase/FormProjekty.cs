@@ -69,11 +69,19 @@ namespace MOCbase
             }
         }
 
-        private void LoadProjects()
+        public void LoadProjects()
         {
             var projects = ProjectRepository.GetAll();
-            ProjectTileLoader.LoadProjectsInto(panelInstrukcja, projects);
+            ProjectTileLoader.LoadProjectsInto(this, panelInstrukcja, projects);
             ThemeManager.ApplyTheme(this);
         }
+
+        private void RefreshProjects()
+        {
+            var projects = ProjectRepository.GetAll();
+            ProjectTileLoader.LoadProjectsInto(this, panelInstrukcja, projects);
+            ThemeManager.ApplyTheme(this);
+        }
+
     }
 }
