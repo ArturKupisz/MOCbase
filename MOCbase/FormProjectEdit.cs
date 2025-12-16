@@ -164,6 +164,14 @@ namespace MOCbase
 
         private Panel CreateBrickRow(ProjectBrick b)
         {
+            int warehouseQty = BrickRepository.GetQuantityInInventoryBySerial(b.SerialNumber);
+
+            Color reqColor = GetRequirementColor(
+                required: b.Quantity,
+                assigned: b.AssignedQty,
+                warehouse: warehouseQty
+            );
+
             Panel row = new Panel
             {
                 Width = panelBricks.Width - 30,
@@ -173,28 +181,56 @@ namespace MOCbase
                 Tag = "project-edit-brick"
             };
 
-            row.Controls.Add(new Label
+            Label lblInfo = new Label
             {
-                Text = $"SN {b.SerialNumber} | Kolor: {b.Color} | Ilość Wymagana: {b.Quantity} | Ilość przypisana:",
+                Text = $"SN {b.SerialNumber} | Kolor: {b.Color} | " +
+                       $"Ilość wymagana: {b.Quantity} | " +
+                       $"Przypisana: {b.AssignedQty} | " +
+                       $"Magazyn: {warehouseQty}",
                 Left = 10,
                 Top = 10,
-                Width = 590
-            });
+                Width = 650,
+                ForeColor = reqColor
+            };
 
             Button btnAddQty = new Button
             {
-                Text = "Dodaj ilość",
-                Left = 600,
+                Text = "Zmień wymaganą",
+                Left = 670,
                 Top = 5,
-                Width = 120,
+                Width = 130,
                 Tag = b
             };
             btnAddQty.Click += BtnAddQty_Click;
 
+            Button btnAssign = new Button
+            {
+                Text = "Przypisz",
+                Left = 810,
+                Top = 5,
+                Width = 90,
+                Tag = b
+            };
+            btnAssign.Click += BtnAssignQty_Click;
+
+            Button btnUnassign = new Button
+            {
+                Text = "Odejmij",
+                Left = 910,
+                Top = 5,
+                Width = 90,
+                Tag = b
+            };
+            btnUnassign.Click += BtnUnassign_Click;
+
+            row.Controls.Add(lblInfo);
             row.Controls.Add(btnAddQty);
+            row.Controls.Add(btnAssign);
+            row.Controls.Add(btnUnassign);
 
             return row;
         }
+
 
         private void BtnAddQty_Click(object? sender, EventArgs e)
         {
@@ -205,6 +241,73 @@ namespace MOCbase
                 frm.ShowDialog();
             }
         }
+
+        private void BtnAssignQty_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not ProjectBrick b)
+                return;
+
+            int max = b.Quantity - b.AssignedQty;
+            if (max <= 0)
+            {
+                MessageBox.Show("Wszystkie wymagane klocki są już przypisane");
+                return;
+            }
+
+            using var input = new FormInputNumber("Przypisz ilość", max);
+            if (input.ShowDialog() != DialogResult.OK)
+                return;
+
+            int qty = input.Value;
+
+            bool ok = ProjectRepository.AssignBrickFromInventory(
+                project.Id,
+                b.Brick_id,
+                qty,
+                out string error);
+
+            if (!ok)
+            {
+                MessageBox.Show(error);
+                return;
+            }
+
+            LoadBrickList();
+        }
+
+        private void BtnUnassign_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not ProjectBrick b)
+                return;
+
+            if (b.AssignedQty <= 0)
+            {
+                MessageBox.Show("Brak przypisanych klocków do oddania.");
+                return;
+            }
+
+            using var frm = new FormInputNumber(
+                "Ile klocków oddać do magazynu?",
+                b.AssignedQty);
+
+            if (frm.ShowDialog() != DialogResult.OK)
+                return;
+
+            try
+            {
+                ProjectRepository.UnassignBrickQty(
+                    project.Id,
+                    b.Brick_id,
+                    frm.Value);
+
+                LoadBrickList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
 
         private void btnChangeImage_Click(object sender, EventArgs e)
         {
@@ -250,7 +353,7 @@ namespace MOCbase
 
             MessageBox.Show("Projekt zapisany!");
 
-            ProjectUpdated?.Invoke();   // ⬅⬅⬅ TU wysyłamy sygnał do FormProjekty
+            ProjectUpdated?.Invoke();
 
             this.Close();
         }
@@ -261,5 +364,20 @@ namespace MOCbase
             frm.BrickAdded += LoadBrickList;
             frm.ShowDialog();
         }
+
+        private Color GetRequirementColor(int required, int assigned, int warehouse)
+        {
+            if (required <= 0) return Color.Gray;
+
+            int totalAvailable = assigned + warehouse;
+            double ratio = (double)totalAvailable / required;
+
+            if (ratio >= 1.0)
+                return Color.LimeGreen;
+            if (ratio >= 0.95)
+                return Color.Goldenrod;
+            return Color.IndianRed;
+        }
+
     }
 }

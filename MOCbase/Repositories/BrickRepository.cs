@@ -270,7 +270,23 @@ namespace MOCbase.Repositories
             cmd.ExecuteNonQuery();
         }
 
+        public static int GetQuantityInInventoryBySerial(string serial)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
 
+            using var cmd = new SQLiteCommand(@"
+                SELECT IFNULL(i.Quantity, 0)
+                FROM Inventory i
+                JOIN Bricks b ON b.Brick_id = i.Brick_id
+                WHERE b.SerialNumber = @sn
+            ", conn);
+
+            cmd.Parameters.AddWithValue("@sn", serial);
+
+            object? result = cmd.ExecuteScalar();
+            return result == null ? 0 : Convert.ToInt32(result);
+        }
 
 
     }

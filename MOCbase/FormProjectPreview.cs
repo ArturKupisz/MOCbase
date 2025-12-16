@@ -173,7 +173,7 @@ namespace MOCbase
                 Top = 10,
                 Width = 250,
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Text = $"Ilość Przypisana:"
+                Text = $"Ilość Przypisana: {b.AssignedQty}"
             });
 
             return row;
