@@ -11,6 +11,7 @@ namespace MOCbase.Models
         public int ProjectBrick_id { get; set; }
         public int Project_id { get; set; }
         public int Brick_id { get; set; }
+        public int Quantity { get; set; }
         public int AssignedQty { get; set; }
         public string SerialNumber { get; set; } = "";
         public string Color { get; set; } = "";
