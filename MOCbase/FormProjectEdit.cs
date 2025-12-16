@@ -47,7 +47,6 @@ namespace MOCbase
             this.Controls.Clear();
             this.AutoScroll = true;
 
-            // NAME
             txtName = new TextBox
             {
                 Left = 300,
@@ -59,7 +58,6 @@ namespace MOCbase
             };
             Controls.Add(txtName);
 
-            // DESCRIPTION
             txtDesc = new TextBox
             {
                 Left = 300,
@@ -72,7 +70,6 @@ namespace MOCbase
             };
             Controls.Add(txtDesc);
 
-            // PROJECT IMAGE
             picProject = new PictureBox
             {
                 Width = 250,
@@ -85,7 +82,6 @@ namespace MOCbase
             };
             Controls.Add(picProject);
 
-            // CHANGE IMAGE BUTTON
             btnChangeImage = new Button
             {
                 Text = "Zmień zdjęcie",
@@ -98,7 +94,6 @@ namespace MOCbase
             btnChangeImage.Click += btnChangeImage_Click;
             Controls.Add(btnChangeImage);
 
-            // FLOW PANEL – LISTA KLOCKÓW
             panelBricks = new FlowLayoutPanel
             {
                 Left = 20,
@@ -112,7 +107,6 @@ namespace MOCbase
             };
             Controls.Add(panelBricks);
 
-            // ADD BRICK TO PROJECT
             btnAddBrickToProject = new Button
             {
                 Text = "Dodaj klocek do projektu",
@@ -125,7 +119,6 @@ namespace MOCbase
             btnAddBrickToProject.Click += btnAddBrickToProject_Click;
             Controls.Add(btnAddBrickToProject);
 
-            // SAVE
             btnSave = new Button
             {
                 Text = "Zapisz projekt",
