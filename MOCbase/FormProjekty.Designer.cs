@@ -31,7 +31,6 @@
             panelHeader = new Panel();
             btnTop = new Button();
             btnMenu = new Button();
-            label2 = new Label();
             panelScroll = new Panel();
             panelInstrukcja = new Panel();
             panelMenu = new Panel();
@@ -41,6 +40,7 @@
             btnMagazyn = new Button();
             btnProjekty = new Button();
             btnStronaGlowna = new Button();
+            label2 = new Label();
             panelHeader.SuspendLayout();
             panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
@@ -63,7 +63,7 @@
             btnTop.FlatAppearance.BorderSize = 0;
             btnTop.FlatStyle = FlatStyle.Flat;
             btnTop.Font = new Font("Segoe UI", 48F, FontStyle.Bold);
-            btnTop.Location = new Point(920, 12);
+            btnTop.Location = new Point(1084, 28);
             btnTop.Name = "btnTop";
             btnTop.Size = new Size(100, 65);
             btnTop.TabIndex = 2;
@@ -83,17 +83,6 @@
             btnMenu.TabIndex = 1;
             btnMenu.Text = "☰";
             btnMenu.UseVisualStyleBackColor = false;
-            // 
-            // label2
-            // 
-            label2.Dock = DockStyle.Fill;
-            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            label2.Location = new Point(0, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(1284, 126);
-            label2.TabIndex = 0;
-            label2.Text = "Projects";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelScroll
             // 
@@ -191,6 +180,17 @@
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 
+            // label2
+            // 
+            label2.Dock = DockStyle.Fill;
+            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            label2.Location = new Point(0, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(1284, 126);
+            label2.TabIndex = 0;
+            label2.Text = "Projects";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FormProjekty
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -212,7 +212,6 @@
         #endregion
 
         private Panel panelHeader;
-        private Label label2;
         private Panel panelScroll;
         private Button btnMenu;
         private Panel panelMenu;
@@ -224,5 +223,6 @@
         private Button btnStronaGlowna;
         private Button btnTop;
         private Panel panelInstrukcja;
+        private Label label2;
     }
 }

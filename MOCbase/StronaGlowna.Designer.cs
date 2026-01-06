@@ -56,6 +56,7 @@
             // panelHeader
             // 
             panelHeader.BackColor = SystemColors.MenuHighlight;
+            panelHeader.Controls.Add(panelMenu);
             panelHeader.Controls.Add(btnTop);
             panelHeader.Controls.Add(btnMenu);
             panelHeader.Controls.Add(lblTitle);
@@ -295,7 +296,6 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1284, 761);
-            Controls.Add(panelMenu);
             Controls.Add(panelScroll);
             Controls.Add(panelHeader);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
