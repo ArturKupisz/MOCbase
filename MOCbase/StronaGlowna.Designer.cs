@@ -29,6 +29,13 @@
         private void InitializeComponent()
         {
             panelHeader = new Panel();
+            panelMenu = new Panel();
+            btnOptions = new Button();
+            btnExit = new Button();
+            buttonStatystyki = new Button();
+            buttonMagazyn = new Button();
+            buttonProjekty = new Button();
+            btnStronaGlowna = new Button();
             btnTop = new Button();
             btnMenu = new Button();
             lblTitle = new Label();
@@ -41,22 +48,14 @@
             btnStatystyki = new Button();
             btnMagazyn = new Button();
             btnProjekty = new Button();
-            panelMenu = new Panel();
-            btnOptions = new Button();
-            btnExit = new Button();
-            buttonStatystyki = new Button();
-            buttonMagazyn = new Button();
-            buttonProjekty = new Button();
-            btnStronaGlowna = new Button();
             panelHeader.SuspendLayout();
-            panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
+            panelScroll.SuspendLayout();
             SuspendLayout();
             // 
             // panelHeader
             // 
             panelHeader.BackColor = SystemColors.MenuHighlight;
-            panelHeader.Controls.Add(panelMenu);
             panelHeader.Controls.Add(btnTop);
             panelHeader.Controls.Add(btnMenu);
             panelHeader.Controls.Add(lblTitle);
@@ -65,6 +64,87 @@
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1284, 100);
             panelHeader.TabIndex = 0;
+            // 
+            // panelMenu
+            // 
+            panelMenu.BackColor = Color.LightGray;
+            panelMenu.BorderStyle = BorderStyle.FixedSingle;
+            panelMenu.Controls.Add(btnOptions);
+            panelMenu.Controls.Add(btnExit);
+            panelMenu.Controls.Add(buttonStatystyki);
+            panelMenu.Controls.Add(buttonMagazyn);
+            panelMenu.Controls.Add(buttonProjekty);
+            panelMenu.Controls.Add(btnStronaGlowna);
+            panelMenu.Location = new Point(-200, 59);
+            panelMenu.Name = "panelMenu";
+            panelMenu.Size = new Size(143, 211);
+            panelMenu.TabIndex = 1;
+            // 
+            // btnOptions
+            // 
+            btnOptions.Dock = DockStyle.Top;
+            btnOptions.Location = new Point(0, 170);
+            btnOptions.Name = "btnOptions";
+            btnOptions.Size = new Size(141, 34);
+            btnOptions.TabIndex = 4;
+            btnOptions.Text = "Options";
+            btnOptions.UseVisualStyleBackColor = true;
+            btnOptions.Click += btnOptions_Click;
+            // 
+            // btnExit
+            // 
+            btnExit.Dock = DockStyle.Top;
+            btnExit.Location = new Point(0, 136);
+            btnExit.Name = "btnExit";
+            btnExit.Size = new Size(141, 34);
+            btnExit.TabIndex = 5;
+            btnExit.Text = "Exit";
+            btnExit.UseVisualStyleBackColor = true;
+            btnExit.Click += btnExit_Click;
+            // 
+            // buttonStatystyki
+            // 
+            buttonStatystyki.Dock = DockStyle.Top;
+            buttonStatystyki.Location = new Point(0, 102);
+            buttonStatystyki.Name = "buttonStatystyki";
+            buttonStatystyki.Size = new Size(141, 34);
+            buttonStatystyki.TabIndex = 3;
+            buttonStatystyki.Text = "Statistics";
+            buttonStatystyki.UseVisualStyleBackColor = true;
+            buttonStatystyki.Click += btnStatystyki_Click;
+            // 
+            // buttonMagazyn
+            // 
+            buttonMagazyn.Dock = DockStyle.Top;
+            buttonMagazyn.Location = new Point(0, 68);
+            buttonMagazyn.Name = "buttonMagazyn";
+            buttonMagazyn.Size = new Size(141, 34);
+            buttonMagazyn.TabIndex = 2;
+            buttonMagazyn.Text = "Repository";
+            buttonMagazyn.UseVisualStyleBackColor = true;
+            buttonMagazyn.Click += btnKolekcja_Click;
+            // 
+            // buttonProjekty
+            // 
+            buttonProjekty.Dock = DockStyle.Top;
+            buttonProjekty.Location = new Point(0, 34);
+            buttonProjekty.Name = "buttonProjekty";
+            buttonProjekty.Size = new Size(141, 34);
+            buttonProjekty.TabIndex = 1;
+            buttonProjekty.Text = "Projects";
+            buttonProjekty.UseVisualStyleBackColor = true;
+            buttonProjekty.Click += btnProjekty_Click;
+            // 
+            // btnStronaGlowna
+            // 
+            btnStronaGlowna.Dock = DockStyle.Top;
+            btnStronaGlowna.Location = new Point(0, 0);
+            btnStronaGlowna.Name = "btnStronaGlowna";
+            btnStronaGlowna.Size = new Size(141, 34);
+            btnStronaGlowna.TabIndex = 0;
+            btnStronaGlowna.Text = "Home Page";
+            btnStronaGlowna.UseVisualStyleBackColor = true;
+            btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 
             // btnTop
             // 
@@ -210,92 +290,12 @@
             btnProjekty.UseVisualStyleBackColor = false;
             btnProjekty.Click += btnProjekty_Click;
             // 
-            // panelMenu
-            // 
-            panelMenu.BackColor = Color.LightGray;
-            panelMenu.BorderStyle = BorderStyle.FixedSingle;
-            panelMenu.Controls.Add(btnOptions);
-            panelMenu.Controls.Add(btnExit);
-            panelMenu.Controls.Add(buttonStatystyki);
-            panelMenu.Controls.Add(buttonMagazyn);
-            panelMenu.Controls.Add(buttonProjekty);
-            panelMenu.Controls.Add(btnStronaGlowna);
-            panelMenu.Location = new Point(-200, 59);
-            panelMenu.Name = "panelMenu";
-            panelMenu.Size = new Size(143, 211);
-            panelMenu.TabIndex = 2;
-            // 
-            // btnOptions
-            // 
-            btnOptions.Dock = DockStyle.Top;
-            btnOptions.Location = new Point(0, 170);
-            btnOptions.Name = "btnOptions";
-            btnOptions.Size = new Size(141, 34);
-            btnOptions.TabIndex = 4;
-            btnOptions.Text = "Options";
-            btnOptions.UseVisualStyleBackColor = true;
-            btnOptions.Click += btnOptions_Click;
-            // 
-            // btnExit
-            // 
-            btnExit.Dock = DockStyle.Top;
-            btnExit.Location = new Point(0, 136);
-            btnExit.Name = "btnExit";
-            btnExit.Size = new Size(141, 34);
-            btnExit.TabIndex = 5;
-            btnExit.Text = "Exit";
-            btnExit.UseVisualStyleBackColor = true;
-            btnExit.Click += btnExit_Click;
-            // 
-            // buttonStatystyki
-            // 
-            buttonStatystyki.Dock = DockStyle.Top;
-            buttonStatystyki.Location = new Point(0, 102);
-            buttonStatystyki.Name = "buttonStatystyki";
-            buttonStatystyki.Size = new Size(141, 34);
-            buttonStatystyki.TabIndex = 3;
-            buttonStatystyki.Text = "Statistics";
-            buttonStatystyki.UseVisualStyleBackColor = true;
-            buttonStatystyki.Click += btnStatystyki_Click;
-            // 
-            // buttonMagazyn
-            // 
-            buttonMagazyn.Dock = DockStyle.Top;
-            buttonMagazyn.Location = new Point(0, 68);
-            buttonMagazyn.Name = "buttonMagazyn";
-            buttonMagazyn.Size = new Size(141, 34);
-            buttonMagazyn.TabIndex = 2;
-            buttonMagazyn.Text = "Repository";
-            buttonMagazyn.UseVisualStyleBackColor = true;
-            buttonMagazyn.Click += btnKolekcja_Click;
-            // 
-            // buttonProjekty
-            // 
-            buttonProjekty.Dock = DockStyle.Top;
-            buttonProjekty.Location = new Point(0, 34);
-            buttonProjekty.Name = "buttonProjekty";
-            buttonProjekty.Size = new Size(141, 34);
-            buttonProjekty.TabIndex = 1;
-            buttonProjekty.Text = "Projects";
-            buttonProjekty.UseVisualStyleBackColor = true;
-            buttonProjekty.Click += btnProjekty_Click;
-            // 
-            // btnStronaGlowna
-            // 
-            btnStronaGlowna.Dock = DockStyle.Top;
-            btnStronaGlowna.Location = new Point(0, 0);
-            btnStronaGlowna.Name = "btnStronaGlowna";
-            btnStronaGlowna.Size = new Size(141, 34);
-            btnStronaGlowna.TabIndex = 0;
-            btnStronaGlowna.Text = "Home Page";
-            btnStronaGlowna.UseVisualStyleBackColor = true;
-            btnStronaGlowna.Click += btnStronaGlowna_Click;
-            // 
             // StronaGlowna
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1284, 761);
+            Controls.Add(panelMenu);
             Controls.Add(panelScroll);
             Controls.Add(panelHeader);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
@@ -304,8 +304,8 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MOCbase";
             panelHeader.ResumeLayout(false);
-            panelScroll.ResumeLayout(false);
             panelMenu.ResumeLayout(false);
+            panelScroll.ResumeLayout(false);
             ResumeLayout(false);
         }
 

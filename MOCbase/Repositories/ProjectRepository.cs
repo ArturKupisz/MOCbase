@@ -401,6 +401,82 @@ namespace MOCbase.Repositories
             return ids;
         }
 
+        public static Dictionary<string, int> GetProjectStatusStats()
+        {
+            Dictionary<string, int> result = new();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                @"SELECT Status, COUNT(*) 
+          FROM Project 
+          GROUP BY Status", conn);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+            {
+                result[rd.GetString(0)] = rd.GetInt32(1);
+            }
+
+            return result;
+        }
+
+        public static Dictionary<string, int> GetBrickCountPerProject()
+        {
+            Dictionary<string, int> result = new();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                @"SELECT p.Name, SUM(pb.RequiredQty)
+          FROM Project p
+          JOIN ProjectBricks pb ON pb.Project_id = p.Project_id
+          GROUP BY p.Project_id", conn);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+            {
+                result[rd.GetString(0)] = rd.IsDBNull(1) ? 0 : rd.GetInt32(1);
+            }
+
+            return result;
+        }
+
+        public static List<BrickUsageStat> GetMostUsedBricks()
+        {
+            var result = new List<BrickUsageStat>();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            string sql = @"
+        SELECT 
+            b.SerialNumber,
+            SUM(pb.AssignedQty) AS TotalQty
+        FROM ProjectBricks pb
+        JOIN Bricks b ON b.Brick_id = pb.Brick_id
+        GROUP BY b.SerialNumber
+        ORDER BY TotalQty DESC
+        LIMIT 10;
+    ";
+
+            using var cmd = new SQLiteCommand(sql, conn);
+            using var reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                result.Add(new BrickUsageStat
+                {
+                    SerialNumber = reader["SerialNumber"].ToString()!,
+                    TotalQty = Convert.ToInt32(reader["TotalQty"])
+                });
+            }
+
+            return result;
+        }
+
 
 
     }

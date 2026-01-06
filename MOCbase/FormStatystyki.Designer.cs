@@ -29,11 +29,9 @@
         private void InitializeComponent()
         {
             panelHeader = new Panel();
-            label2 = new Label();
-            btnTop = new Button();
             btnMenu = new Button();
-            panelScroll = new Panel();
-            panelInstrukcja = new Panel();
+            btnTop = new Button();
+            label2 = new Label();
             panelMenu = new Panel();
             btnOptions = new Button();
             btnExit = new Button();
@@ -41,15 +39,16 @@
             buttonMagazyn = new Button();
             buttonProjekty = new Button();
             btnStronaGlowna = new Button();
+            panelScroll = new Panel();
+            panelInstrukcja = new Panel();
             panelHeader.SuspendLayout();
-            panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
+            panelScroll.SuspendLayout();
             SuspendLayout();
             // 
             // panelHeader
             // 
             panelHeader.BackColor = SystemColors.MenuHighlight;
-            panelHeader.Controls.Add(panelMenu);
             panelHeader.Controls.Add(btnMenu);
             panelHeader.Controls.Add(btnTop);
             panelHeader.Controls.Add(label2);
@@ -58,29 +57,6 @@
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1284, 126);
             panelHeader.TabIndex = 4;
-            // 
-            // label2
-            // 
-            label2.Dock = DockStyle.Fill;
-            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            label2.Location = new Point(0, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(1284, 126);
-            label2.TabIndex = 3;
-            label2.Text = "Statistics";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // btnTop
-            // 
-            btnTop.FlatAppearance.BorderSize = 0;
-            btnTop.FlatStyle = FlatStyle.Flat;
-            btnTop.Font = new Font("Segoe UI", 48F, FontStyle.Bold);
-            btnTop.Location = new Point(1095, 30);
-            btnTop.Name = "btnTop";
-            btnTop.Size = new Size(100, 65);
-            btnTop.TabIndex = 4;
-            btnTop.Text = "^";
-            btnTop.UseVisualStyleBackColor = true;
             // 
             // btnMenu
             // 
@@ -96,22 +72,28 @@
             btnMenu.Text = "☰";
             btnMenu.UseVisualStyleBackColor = false;
             // 
-            // panelScroll
+            // btnTop
             // 
-            panelScroll.Controls.Add(panelInstrukcja);
-            panelScroll.Dock = DockStyle.Fill;
-            panelScroll.Location = new Point(0, 126);
-            panelScroll.Name = "panelScroll";
-            panelScroll.Size = new Size(1284, 635);
-            panelScroll.TabIndex = 5;
+            btnTop.FlatAppearance.BorderSize = 0;
+            btnTop.FlatStyle = FlatStyle.Flat;
+            btnTop.Font = new Font("Segoe UI", 48F, FontStyle.Bold);
+            btnTop.Location = new Point(1095, 30);
+            btnTop.Name = "btnTop";
+            btnTop.Size = new Size(100, 65);
+            btnTop.TabIndex = 4;
+            btnTop.Text = "^";
+            btnTop.UseVisualStyleBackColor = true;
             // 
-            // panelInstrukcja
+            // label2
             // 
-            panelInstrukcja.BackColor = SystemColors.ScrollBar;
-            panelInstrukcja.Location = new Point(96, 95);
-            panelInstrukcja.Name = "panelInstrukcja";
-            panelInstrukcja.Size = new Size(1088, 495);
-            panelInstrukcja.TabIndex = 0;
+            label2.Dock = DockStyle.Fill;
+            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            label2.Location = new Point(0, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(1284, 126);
+            label2.TabIndex = 3;
+            label2.Text = "Statistics";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelMenu
             // 
@@ -126,7 +108,7 @@
             panelMenu.Location = new Point(-200, 59);
             panelMenu.Name = "panelMenu";
             panelMenu.Size = new Size(143, 211);
-            panelMenu.TabIndex = 6;
+            panelMenu.TabIndex = 5;
             // 
             // btnOptions
             // 
@@ -137,6 +119,7 @@
             btnOptions.TabIndex = 4;
             btnOptions.Text = "Options";
             btnOptions.UseVisualStyleBackColor = true;
+            btnOptions.Click += btnOptions_Click;
             // 
             // btnExit
             // 
@@ -147,6 +130,7 @@
             btnExit.TabIndex = 5;
             btnExit.Text = "Exit";
             btnExit.UseVisualStyleBackColor = true;
+            btnExit.Click += btnExit_Click;
             // 
             // buttonStatystyki
             // 
@@ -157,6 +141,7 @@
             buttonStatystyki.TabIndex = 3;
             buttonStatystyki.Text = "Statistics";
             buttonStatystyki.UseVisualStyleBackColor = true;
+            buttonStatystyki.Click += btnStatystyki_Click;
             // 
             // buttonMagazyn
             // 
@@ -167,6 +152,7 @@
             buttonMagazyn.TabIndex = 2;
             buttonMagazyn.Text = "Repository";
             buttonMagazyn.UseVisualStyleBackColor = true;
+            buttonMagazyn.Click += btnKolekcja_Click;
             // 
             // buttonProjekty
             // 
@@ -177,6 +163,7 @@
             buttonProjekty.TabIndex = 1;
             buttonProjekty.Text = "Projects";
             buttonProjekty.UseVisualStyleBackColor = true;
+            buttonProjekty.Click += btnProjekty_Click;
             // 
             // btnStronaGlowna
             // 
@@ -187,12 +174,31 @@
             btnStronaGlowna.TabIndex = 0;
             btnStronaGlowna.Text = "Home Page";
             btnStronaGlowna.UseVisualStyleBackColor = true;
+            btnStronaGlowna.Click += btnStronaGlowna_Click;
+            // 
+            // panelScroll
+            // 
+            panelScroll.Controls.Add(panelInstrukcja);
+            panelScroll.Dock = DockStyle.Fill;
+            panelScroll.Location = new Point(0, 126);
+            panelScroll.Name = "panelScroll";
+            panelScroll.Size = new Size(1284, 635);
+            panelScroll.TabIndex = 6;
+            // 
+            // panelInstrukcja
+            // 
+            panelInstrukcja.BackColor = SystemColors.ScrollBar;
+            panelInstrukcja.Location = new Point(41, 36);
+            panelInstrukcja.Name = "panelInstrukcja";
+            panelInstrukcja.Size = new Size(1200, 599);
+            panelInstrukcja.TabIndex = 0;
             // 
             // FormStatystyki
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1284, 761);
+            Controls.Add(panelMenu);
             Controls.Add(panelScroll);
             Controls.Add(panelHeader);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
@@ -200,8 +206,8 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MOCbase";
             panelHeader.ResumeLayout(false);
-            panelScroll.ResumeLayout(false);
             panelMenu.ResumeLayout(false);
+            panelScroll.ResumeLayout(false);
             ResumeLayout(false);
         }
 
