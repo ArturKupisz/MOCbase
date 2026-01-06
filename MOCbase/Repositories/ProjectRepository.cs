@@ -330,6 +330,77 @@ namespace MOCbase.Repositories
             tx.Commit();
         }
 
+        public static void RemoveBrickFromProject(int projectId, int brickId)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var tx = conn.BeginTransaction();
+
+            // 1. Pobierz AssignedQty
+            int assigned = 0;
+            using (var cmd = new SQLiteCommand(
+                @"SELECT AssignedQty 
+          FROM ProjectBricks 
+          WHERE Project_id = @pid AND Brick_id = @bid", conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@pid", projectId);
+                cmd.Parameters.AddWithValue("@bid", brickId);
+
+                var result = cmd.ExecuteScalar();
+                if (result == null)
+                    throw new Exception("Nie znaleziono klocka w projekcie.");
+
+                assigned = Convert.ToInt32(result);
+            }
+
+            // 2. Oddaj przypisane do magazynu
+            if (assigned > 0)
+            {
+                using var cmd2 = new SQLiteCommand(
+                    @"UPDATE Inventory 
+              SET Quantity = Quantity + @q 
+              WHERE Brick_id = @bid", conn, tx);
+
+                cmd2.Parameters.AddWithValue("@q", assigned);
+                cmd2.Parameters.AddWithValue("@bid", brickId);
+                cmd2.ExecuteNonQuery();
+            }
+
+            // 3. Usuń klocek z projektu
+            using var cmd3 = new SQLiteCommand(
+                @"DELETE FROM ProjectBricks 
+          WHERE Project_id = @pid AND Brick_id = @bid", conn, tx);
+
+            cmd3.Parameters.AddWithValue("@pid", projectId);
+            cmd3.Parameters.AddWithValue("@bid", brickId);
+            cmd3.ExecuteNonQuery();
+
+            tx.Commit();
+        }
+
+        public static List<int> GetBrickIdsForProject2(int projectId)
+        {
+            List<int> ids = new();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT Brick_id
+        FROM ProjectBricks
+        WHERE Project_id = @pid
+    ", conn);
+
+            cmd.Parameters.AddWithValue("@pid", projectId);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                ids.Add(rd.GetInt32(0));
+
+            return ids;
+        }
+
 
 
     }

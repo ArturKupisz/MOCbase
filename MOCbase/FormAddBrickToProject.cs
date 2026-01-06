@@ -1,4 +1,5 @@
-﻿using MOCbase.Repositories;
+﻿using MOCbase.Models;
+using MOCbase.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,7 +15,13 @@ namespace MOCbase
     public partial class FormAddBrickToProject : Form
     {
         private int projectId;
+        private List<Brick> allBricks = new();
+
         public event Action? BrickAdded;
+
+        private ListBox list;
+        private TextBox txtQty;
+        private TextBox txtSearch;
         public FormAddBrickToProject(int projectId)
         {
             InitializeComponent();
@@ -22,63 +29,122 @@ namespace MOCbase
             this.projectId = projectId;
 
             Width = 600;
-            Height = 500;
+            Height = 520;
             Text = "Dodaj klocek do projektu";
 
-            var list = new ListBox()
+            txtSearch = new TextBox
             {
                 Left = 20,
-                Top = 20,
+                Top = 15,
+                Width = 300,
+                PlaceholderText = "Szukaj po SerialNumber..."
+            };
+            txtSearch.TextChanged += TxtSearch_TextChanged;
+            Controls.Add(txtSearch);
+
+            list = new ListBox
+            {
+                Left = 20,
+                Top = 45,
                 Width = 540,
-                Height = 350,
+                Height = 320,
                 Name = "listBricks"
             };
             Controls.Add(list);
 
-            var bricks = BrickRepository.GetAllBricks();
-            foreach (var b in bricks)
-                list.Items.Add($"{b.SerialNumber} | {b.Color} | Qty:{b.Quantity}");
-
-            var txtQty = new TextBox()
+            txtQty = new TextBox
             {
                 Left = 20,
-                Top = 390,
+                Top = 380,
                 Width = 100,
-                Name = "txtQty"
+                Name = "txtQty",
+                PlaceholderText = "Ilość"
             };
             Controls.Add(txtQty);
 
-            var btnAdd = new Button()
+            var btnAdd = new Button
             {
                 Text = "Dodaj",
                 Left = 150,
-                Top = 388,
+                Top = 378,
                 Width = 100
             };
-            btnAdd.Click += (s, e) =>
-            {
-                if (list.SelectedIndex < 0)
-                {
-                    MessageBox.Show("Wybierz klocek!");
-                    return;
-                }
-
-                string selected = list.SelectedItem.ToString();
-                string serial = selected.Split('|')[0].Trim();
-
-                if (!int.TryParse(txtQty.Text, out int qty) || qty <= 0)
-                {
-                    MessageBox.Show("Podaj poprawną ilość!");
-                    return;
-                }
-
-                ProjectRepository.AddBrickToProject(projectId, serial, qty);
-
-                BrickAdded?.Invoke();
-                Close();
-            };
-
+            btnAdd.Click += BtnAdd_Click;
             Controls.Add(btnAdd);
+
+            LoadBricks();
+        }
+        private void LoadBricks()
+        {
+            var usedBrickIds = ProjectRepository.GetBrickIdsForProject2(projectId);
+
+            allBricks = BrickRepository
+                .GetAllBricks()
+                .Where(b => !usedBrickIds.Contains(b.Id))
+                .ToList();
+
+            RefreshList(allBricks);
+        }
+
+
+        private void TxtSearch_TextChanged(object? sender, EventArgs e)
+        {
+            string filter = txtSearch.Text.Trim().ToLower();
+
+            var filtered = allBricks
+                .Where(b => b.SerialNumber.ToLower().Contains(filter))
+                .ToList();
+
+            RefreshList(filtered);
+        }
+
+        private void RefreshList(List<Brick> bricks)
+        {
+            list.Items.Clear();
+
+            foreach (var b in bricks)
+            {
+                list.Items.Add(new BrickListItem(b));
+            }
+        }
+
+        private void BtnAdd_Click(object? sender, EventArgs e)
+        {
+            if (list.SelectedItem is not BrickListItem item)
+            {
+                MessageBox.Show("Wybierz klocek!");
+                return;
+            }
+
+            if (!int.TryParse(txtQty.Text, out int qty) || qty <= 0)
+            {
+                MessageBox.Show("Podaj poprawną ilość!");
+                return;
+            }
+
+            ProjectRepository.AddBrickToProject(
+                projectId,
+                item.Brick.SerialNumber,
+                qty
+            );
+
+            BrickAdded?.Invoke();
+            Close();
+        }
+
+        private class BrickListItem
+        {
+            public Brick Brick { get; }
+
+            public BrickListItem(Brick brick)
+            {
+                Brick = brick;
+            }
+
+            public override string ToString()
+            {
+                return $"{Brick.SerialNumber} | {Brick.Color} | Magazyn: {Brick.Quantity}";
+            }
         }
     }
 }

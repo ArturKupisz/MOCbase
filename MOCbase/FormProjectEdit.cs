@@ -216,10 +216,21 @@ namespace MOCbase
             };
             btnUnassign.Click += BtnUnassign_Click;
 
+            Button btnRemove = new Button
+            {
+                Text = "Usuń",
+                Left = 1010,
+                Top = 5,
+                Width = 70,
+                Tag = b
+            };
+            btnRemove.Click += BtnRemoveBrick_Click;
+
             row.Controls.Add(lblInfo);
             row.Controls.Add(btnAddQty);
             row.Controls.Add(btnAssign);
             row.Controls.Add(btnUnassign);
+            row.Controls.Add(btnRemove);
 
             return row;
         }
@@ -300,6 +311,36 @@ namespace MOCbase
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void BtnRemoveBrick_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not ProjectBrick b)
+                return;
+
+            string msg = b.AssignedQty > 0
+                ? $"Ten klocek ma przypisane {b.AssignedQty} szt.\n" +
+                  "Zostaną one oddane do magazynu.\n\nCzy kontynuować?"
+                : "Czy na pewno usunąć ten klocek z projektu?";
+
+            if (MessageBox.Show(msg, "Usuń klocek",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                ProjectRepository.RemoveBrickFromProject(
+                    project.Id,
+                    b.Brick_id
+                );
+
+                LoadBrickList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
 
 
         private void btnChangeImage_Click(object sender, EventArgs e)

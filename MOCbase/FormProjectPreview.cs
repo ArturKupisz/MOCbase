@@ -125,6 +125,14 @@ namespace MOCbase
 
         private Panel CreateBrickRow(ProjectBrick b)
         {
+            int warehouseQty = BrickRepository.GetQuantityInInventoryBySerial(b.SerialNumber);
+
+            Color reqColor = GetRequirementColor(
+                required: b.Quantity,
+                assigned: b.AssignedQty,
+                warehouse: warehouseQty
+            );
+
             Panel row = new Panel
             {
                 Width = flowBricks.Width - 40,
@@ -138,7 +146,8 @@ namespace MOCbase
             {
                 Left = 10,
                 Top = 10,
-                Width = 100,
+                Width = 120,
+                ForeColor = reqColor,
                 Text = $"SN: {b.SerialNumber}"
             });
 
@@ -146,37 +155,49 @@ namespace MOCbase
             {
                 Left = 150,
                 Top = 10,
-                Width = 100,
+                Width = 120,
+                ForeColor = reqColor,
                 Text = $"Kolor: {b.Color}"
             });
 
             row.Controls.Add(new Label
             {
-                Left = 280,
+                Left = 290,
                 Top = 10,
-                Width = 100,
+                Width = 120,
+                ForeColor = reqColor,
                 Text = $"Waga: {b.Weight} g"
             });
 
             row.Controls.Add(new Label
             {
-                Left = 400,
+                Left = 430,
                 Top = 10,
-                Width = 200,
+                Width = 260,
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Text = $"Ilość Wymagana: {b.Quantity}"
-            });
-
-            row.Controls.Add(new Label
-            {
-                Left = 610,
-                Top = 10,
-                Width = 250,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                Text = $"Ilość Przypisana: {b.AssignedQty}"
+                ForeColor = reqColor,
+                Text =
+                    $"Wymagana: {b.Quantity} | " +
+                    $"Przypisana: {b.AssignedQty} | " +
+                    $"Magazyn: {warehouseQty}"
             });
 
             return row;
+        }
+        private Color GetRequirementColor(int required, int assigned, int warehouse)
+        {
+            if (required <= 0)
+                return Color.Gray;
+
+            int totalAvailable = assigned + warehouse;
+            double ratio = (double)totalAvailable / required;
+
+            if (ratio >= 1.0)
+                return Color.LimeGreen;
+            if (ratio >= 0.95)
+                return Color.Goldenrod;
+
+            return Color.IndianRed;
         }
     }
 }
