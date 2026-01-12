@@ -288,6 +288,53 @@ namespace MOCbase.Repositories
             return result == null ? 0 : Convert.ToInt32(result);
         }
 
+        public static List<(string Serial, int Qty)> GetTopInventoryBricks(int limit = 10)
+        {
+            var list = new List<(string, int)>();
 
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT b.SerialNumber, i.Quantity
+        FROM Inventory i
+        JOIN Bricks b ON b.Brick_id = i.Brick_id
+        ORDER BY i.Quantity DESC
+        LIMIT @limit
+    ", conn);
+
+            cmd.Parameters.AddWithValue("@limit", limit);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                list.Add((rd.GetString(0), rd.GetInt32(1)));
+
+            return list;
+        }
+        public static List<(string Serial, int Missing)> GetMissingInventoryBricks()
+        {
+            var list = new List<(string, int)>();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT 
+            b.SerialNumber,
+            SUM(pb.	RequiredQty - pb.AssignedQty) AS Missing
+        FROM ProjectBricks pb
+        JOIN Bricks b ON b.Brick_id = pb.Brick_id
+        WHERE pb.	RequiredQty > pb.AssignedQty
+        GROUP BY b.SerialNumber
+        HAVING Missing > 0
+        ORDER BY Missing DESC
+    ", conn);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                list.Add((rd.GetString(0), rd.GetInt32(1)));
+
+            return list;
+        }
     }
 }

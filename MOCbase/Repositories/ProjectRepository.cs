@@ -477,7 +477,111 @@ namespace MOCbase.Repositories
             return result;
         }
 
+        public static double GetAverageBricksPerProject()
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
 
+            using var cmd = new SQLiteCommand(@"
+        SELECT AVG(TotalQty)
+        FROM (
+            SELECT SUM(RequiredQty) AS TotalQty
+            FROM ProjectBricks
+            GROUP BY Project_id
+        )
+    ", conn);
 
+            object? result = cmd.ExecuteScalar();
+            return result == null ? 0 : Math.Round(Convert.ToDouble(result), 2);
+        }
+
+        public static List<(string Name, int Qty)> GetTopProjectsByBricks(int limit = 5)
+        {
+            var list = new List<(string, int)>();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT p.Name, SUM(pb.RequiredQty) AS Qty
+        FROM Project p
+        JOIN ProjectBricks pb ON pb.Project_id = p.Project_id
+        GROUP BY p.Project_id
+        ORDER BY Qty DESC
+        LIMIT @limit
+    ", conn);
+
+            cmd.Parameters.AddWithValue("@limit", limit);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                list.Add((rd.GetString(0), rd.GetInt32(1)));
+
+            return list;
+        }
+
+        public static double GetAssignedCompletionPercent()
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT 
+            SUM(AssignedQty) * 100.0 / SUM(RequiredQty)
+        FROM ProjectBricks
+        WHERE RequiredQty > 0
+    ", conn);
+
+            object? result = cmd.ExecuteScalar();
+            return result == null ? 0 : Math.Round(Convert.ToDouble(result), 1);
+        }
+
+        public static List<(string Name, double Weight)> GetTopProjectsByWeight(int limit = 5)
+        {
+            var list = new List<(string, double)>();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT p.Name, SUM(pb.RequiredQty * b.Weight) AS TotalWeight
+        FROM Project p
+        JOIN ProjectBricks pb ON pb.Project_id = p.Project_id
+        JOIN Bricks b ON b.Brick_id = pb.Brick_id
+        GROUP BY p.Project_id
+        ORDER BY TotalWeight DESC
+        LIMIT @limit
+    ", conn);
+
+            cmd.Parameters.AddWithValue("@limit", limit);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                list.Add((rd.GetString(0), Math.Round(rd.GetDouble(1), 1)));
+
+            return list;
+        }
+
+        public static Dictionary<string, int> GetBrickCategoriesUsage()
+        {
+            var dict = new Dictionary<string, int>();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        SELECT c.CategoryName, SUM(pb.RequiredQty) AS Qty
+        FROM ProjectBricks pb
+        JOIN BrickCategory bc ON bc.Brick_id = pb.Brick_id
+        JOIN Category c ON c.Category_id = bc.Category_id
+        GROUP BY c.CategoryName
+    ", conn);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                dict[rd.GetString(0)] = rd.GetInt32(1);
+
+            return dict;
+        }
     }
 }

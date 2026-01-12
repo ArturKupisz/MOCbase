@@ -131,6 +131,13 @@ namespace MOCbase
 
             BuildProjectStatusChart();
             BuildBricksUsageChart();
+            BuildTopInventoryChart();
+            BuildMissingInventoryChart();
+            BuildAverageBricksChart();
+            BuildTopProjectsChart();
+            BuildCompletionChart();
+            BuildProjectWeightChart();
+            BuildCategoryUsageChart();
         }
 
         private void BuildProjectStatusChart()
@@ -193,6 +200,204 @@ namespace MOCbase
             );
 
             flowStats.Controls.Add(card);
+        }
+        private void BuildTopInventoryChart()
+        {
+            var data = BrickRepository.GetTopInventoryBricks();
+
+            Chart chart = new Chart();
+            ChartArea area = new ChartArea();
+            area.AxisX.Interval = 1;
+            chart.ChartAreas.Add(area);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true
+            };
+
+            foreach (var b in data)
+                s.Points.AddXY(b.Serial, b.Qty);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Największe stany magazynowe",
+                "TOP klocki według ilości dostępnej w magazynie.",
+                chart
+            ));
+        }
+
+        private void BuildMissingInventoryChart()
+        {
+            var data = BrickRepository.GetMissingInventoryBricks();
+
+            if (data.Count == 0)
+                return;
+
+            Chart chart = new Chart();
+            ChartArea area = new ChartArea();
+            area.AxisX.Interval = 1;
+            chart.ChartAreas.Add(area);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true,
+                Color = Color.IndianRed
+            };
+
+            foreach (var b in data)
+                s.Points.AddXY(b.Serial, b.Missing);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Braki magazynowe",
+                "Klocki wymagane w projektach, których aktualnie brakuje w magazynie.",
+                chart
+            ));
+        }
+
+        private void BuildAverageBricksChart()
+        {
+            double avg = ProjectRepository.GetAverageBricksPerProject();
+
+            Chart chart = new Chart();
+            chart.ChartAreas.Add(new ChartArea());
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true
+            };
+
+            s.Points.AddXY("Średnia", avg);
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Średnia liczba klocków na projekt",
+                "Uśredniona ilość wymaganych klocków we wszystkich projektach.",
+                chart
+            ));
+        }
+
+        private void BuildTopProjectsChart()
+        {
+            var data = ProjectRepository.GetTopProjectsByBricks();
+
+            Chart chart = new Chart();
+            ChartArea area = new ChartArea { AxisX = { Interval = 1 } };
+            chart.ChartAreas.Add(area);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true
+            };
+
+            foreach (var p in data)
+                s.Points.AddXY(p.Name, p.Qty);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Największe projekty",
+                "Projekty z największą ilością wymaganych klocków.",
+                chart
+            ));
+        }
+
+        private void BuildCompletionChart()
+        {
+            double percent = ProjectRepository.GetAssignedCompletionPercent();
+
+            Chart chart = new Chart();
+            chart.ChartAreas.Add(new ChartArea());
+
+            Legend legend = new Legend
+            {
+                Docking = Docking.Right,
+                Font = new Font("Segoe UI", 9)
+            };
+            chart.Legends.Add(legend);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Doughnut,
+                IsValueShownAsLabel = true,
+                LegendText = "#VALX"
+            };
+
+            s.Points.AddXY("Przypisane (%)", percent);
+            s.Points.AddXY("Brakujące (%)", 100 - percent);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Stopień realizacji projektu",
+                "Procent przypisanych klocków względem wszystkich wymaganych.",
+                chart
+            ));
+        }
+
+        private void BuildProjectWeightChart()
+        {
+            var data = ProjectRepository.GetTopProjectsByWeight();
+
+            Chart chart = new Chart();
+            ChartArea area = new ChartArea { AxisX = { Interval = 1 } };
+            chart.ChartAreas.Add(area);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true
+            };
+
+            foreach (var p in data)
+                s.Points.AddXY(p.Name, p.Weight);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Najcięższe projekty",
+                "Całkowita waga klocków użytych w projektach (g).",
+                chart
+            ));
+        }
+
+        private void BuildCategoryUsageChart()
+        {
+            var data = ProjectRepository.GetBrickCategoriesUsage();
+
+            Chart chart = new Chart();
+            chart.ChartAreas.Add(new ChartArea());
+
+            Legend legend = new Legend
+            {
+                Docking = Docking.Right,
+                Font = new Font("Segoe UI", 9)
+            };
+            chart.Legends.Add(legend);
+
+            Series s = new Series
+            {
+                ChartType = SeriesChartType.Pie,
+                IsValueShownAsLabel = true,
+                LegendText = "#VALX"
+            };
+
+            foreach (var kv in data)
+                s.Points.AddXY(kv.Key, kv.Value);
+
+            chart.Series.Add(s);
+
+            flowStats.Controls.Add(CreateStatCard(
+                "Kategorie klocków w projektach",
+                "Udział poszczególnych kategorii klocków we wszystkich projektach.",
+                chart
+            ));
         }
 
     }
