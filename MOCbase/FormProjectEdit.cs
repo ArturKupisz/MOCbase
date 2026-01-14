@@ -25,6 +25,8 @@ namespace MOCbase
         private Button btnAddBrickToProject;
         private Button btnSave;
         private int projectId;
+        private Button btnFinishProject;
+
 
         public event Action? ProjectUpdated;
 
@@ -130,6 +132,21 @@ namespace MOCbase
             };
             btnSave.Click += btnSave_Click;
             Controls.Add(btnSave);
+
+            btnFinishProject = new Button
+            {
+                Text = "Oznacz jako skończony",
+                Left = 480,
+                Top = 720,
+                Width = 220,
+                Height = 35,
+                Name = "btnFinishProject",
+                Enabled = false
+            };
+
+            btnFinishProject.Click += BtnFinishProject_Click;
+            Controls.Add(btnFinishProject);
+
         }
 
         private void LoadProjectData()
@@ -141,6 +158,7 @@ namespace MOCbase
             if (img != null) picProject.Image = img;
 
             LoadBrickList();
+            UpdateFinishButtonState();
         }
 
         private void LoadBrickList()
@@ -153,6 +171,7 @@ namespace MOCbase
             {
                 panelBricks.Controls.Add(CreateBrickRow(b));
             }
+            UpdateFinishButtonState();
         }
 
         private Panel CreateBrickRow(ProjectBrick b)
@@ -411,6 +430,51 @@ namespace MOCbase
             if (ratio >= 0.95)
                 return Color.Goldenrod;
             return Color.IndianRed;
+        }
+
+        private bool IsProjectCompleted()
+        {
+            var bricks = ProjectRepository.GetBricksForProject(project.Id);
+
+            return bricks.All(b => b.AssignedQty >= b.Quantity);
+        }
+
+        private void UpdateFinishButtonState()
+        {
+            bool completed = IsProjectCompleted();
+
+            btnFinishProject.Enabled = completed && project.Status != "Skończony";
+        }
+
+        private void BtnFinishProject_Click(object? sender, EventArgs e)
+        {
+            if (!IsProjectCompleted())
+            {
+                MessageBox.Show(
+                    "Projekt nie jest jeszcze ukończony.\n\n" +
+                    "Nie wszystkie klocki mają przypisaną wymaganą ilość.",
+                    "Nie można zakończyć projektu",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            if (MessageBox.Show(
+                "Czy na pewno oznaczyć projekt jako ukończony?",
+                "Zakończ projekt",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            project.Status = "Skończony";
+            ProjectRepository.UpdateProjectStatus(project.Id, "Finished");
+
+            MessageBox.Show("Projekt został oznaczony jako ukończony!");
+
+            UpdateFinishButtonState();
+            ProjectUpdated?.Invoke();
+            this.Close();
         }
 
     }

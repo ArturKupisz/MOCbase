@@ -130,6 +130,48 @@ namespace MOCbase.UI
 
                 tile.Controls.Add(btnEdit);
             }
+            Button btnDelete = new Button
+            {
+                Text = "Usuń",
+                Left = 550,
+                Top = 105,
+                Width = 150,
+                Height = 30,
+                BackColor = Color.IndianRed,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
+            };
+
+            btnDelete.Click += (s, e) =>
+            {
+                var confirm = MessageBox.Show(
+                    $"Czy na pewno usunąć projekt:\n\n{p.Name}?\n\n" +
+                    "Wszystkie przypisane klocki wrócą do magazynu.",
+                    "Usuń projekt",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (confirm != DialogResult.Yes)
+                    return;
+
+                try
+                {
+                    ProjectRepository.DeleteProject(p.Id);
+
+                    parentForm.Invoke(new Action(() =>
+                    {
+                        parentForm.LoadProjects();
+                    }));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            };
+
+            tile.Controls.Add(btnDelete);
+
 
             return tile;
         }

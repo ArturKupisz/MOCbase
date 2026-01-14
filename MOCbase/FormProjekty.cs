@@ -34,6 +34,7 @@ namespace MOCbase
             sideMenu.AttachAutoClose(btnTop);
 
             LoadProjects();
+
         }
         public string FormName => "FormProjekty";
 
@@ -94,5 +95,7 @@ namespace MOCbase
             };
             frm.ShowDialog();
         }
+
+
     }
 }

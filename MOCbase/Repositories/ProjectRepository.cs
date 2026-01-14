@@ -661,5 +661,73 @@ namespace MOCbase.Repositories
 
             cmd.ExecuteNonQuery();
         }
+
+        public static void UpdateProjectStatus(int projectId, string status)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(
+                "UPDATE Project SET Status = @status WHERE Project_id = @id", conn);
+
+            cmd.Parameters.AddWithValue("@status", status);
+            cmd.Parameters.AddWithValue("@id", projectId);
+
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void DeleteProject(int projectId)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+            using var tr = conn.BeginTransaction();
+
+            try
+            {
+                // 1. Oddajemy wszystkie przypisane klocki do magazynu
+                using (var cmd = new SQLiteCommand(@"
+            UPDATE Inventory
+            SET Quantity = Quantity + (
+                SELECT IFNULL(SUM(pb.AssignedQty), 0)
+                FROM ProjectBricks pb
+                WHERE pb.Project_id = @pid
+                AND pb.Brick_id = Inventory.Brick_id
+            )
+            WHERE Brick_id IN (
+                SELECT Brick_id FROM ProjectBricks WHERE Project_id = @pid
+            );
+        ", conn, tr))
+                {
+                    cmd.Parameters.AddWithValue("@pid", projectId);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // 2. Usuwamy powiązania klocków z projektem
+                using (var cmd = new SQLiteCommand(
+                    "DELETE FROM ProjectBricks WHERE Project_id = @pid;",
+                    conn, tr))
+                {
+                    cmd.Parameters.AddWithValue("@pid", projectId);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // 3. Usuwamy projekt
+                using (var cmd = new SQLiteCommand(
+                    "DELETE FROM Project WHERE Project_id = @pid;",
+                    conn, tr))
+                {
+                    cmd.Parameters.AddWithValue("@pid", projectId);
+                    cmd.ExecuteNonQuery();
+                }
+
+                tr.Commit();
+            }
+            catch
+            {
+                tr.Rollback();
+                throw;
+            }
+        }
+
     }
 }
