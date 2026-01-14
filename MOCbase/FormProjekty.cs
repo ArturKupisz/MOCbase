@@ -19,6 +19,8 @@ namespace MOCbase
         public FormProjekty()
         {
             InitializeComponent();
+            btnAddNewProject.Tag = "tile-button";
+
             FormNavigator.SetCurrent(this);
             ThemeManager.ApplyTheme(this);
 
@@ -83,5 +85,14 @@ namespace MOCbase
             ThemeManager.ApplyTheme(this);
         }
 
+        private void btnAddNewProject_Click(object sender, EventArgs e)
+        {
+            var frm = new FormAddProject();
+            frm.ProjectCreated += () =>
+            {
+                LoadProjects();
+            };
+            frm.ShowDialog();
+        }
     }
 }

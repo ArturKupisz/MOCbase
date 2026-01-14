@@ -31,7 +31,9 @@
             panelHeader = new Panel();
             btnTop = new Button();
             btnMenu = new Button();
+            label2 = new Label();
             panelScroll = new Panel();
+            btnAddNewProject = new Button();
             panelInstrukcja = new Panel();
             panelMenu = new Panel();
             btnOptions = new Button();
@@ -40,7 +42,6 @@
             btnMagazyn = new Button();
             btnProjekty = new Button();
             btnStronaGlowna = new Button();
-            label2 = new Label();
             panelHeader.SuspendLayout();
             panelScroll.SuspendLayout();
             panelMenu.SuspendLayout();
@@ -84,14 +85,36 @@
             btnMenu.Text = "☰";
             btnMenu.UseVisualStyleBackColor = false;
             // 
+            // label2
+            // 
+            label2.Dock = DockStyle.Fill;
+            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            label2.Location = new Point(0, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(1284, 126);
+            label2.TabIndex = 0;
+            label2.Text = "Projects";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // panelScroll
             // 
+            panelScroll.Controls.Add(btnAddNewProject);
             panelScroll.Controls.Add(panelInstrukcja);
             panelScroll.Dock = DockStyle.Fill;
             panelScroll.Location = new Point(0, 126);
             panelScroll.Name = "panelScroll";
             panelScroll.Size = new Size(1284, 635);
             panelScroll.TabIndex = 1;
+            // 
+            // btnAddNewProject
+            // 
+            btnAddNewProject.Location = new Point(638, 31);
+            btnAddNewProject.Name = "btnAddNewProject";
+            btnAddNewProject.Size = new Size(172, 23);
+            btnAddNewProject.TabIndex = 1;
+            btnAddNewProject.Text = "Dodaj Nowy Projekt";
+            btnAddNewProject.UseVisualStyleBackColor = true;
+            btnAddNewProject.Click += btnAddNewProject_Click;
             // 
             // panelInstrukcja
             // 
@@ -180,17 +203,6 @@
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 
-            // label2
-            // 
-            label2.Dock = DockStyle.Fill;
-            label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            label2.Location = new Point(0, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(1284, 126);
-            label2.TabIndex = 0;
-            label2.Text = "Projects";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // FormProjekty
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -224,5 +236,6 @@
         private Button btnTop;
         private Panel panelInstrukcja;
         private Label label2;
+        private Button btnAddNewProject;
     }
 }

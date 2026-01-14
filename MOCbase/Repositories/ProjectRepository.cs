@@ -520,22 +520,6 @@ namespace MOCbase.Repositories
             return list;
         }
 
-        public static double GetAssignedCompletionPercent()
-        {
-            using var conn = Database.GetConnection();
-            conn.Open();
-
-            using var cmd = new SQLiteCommand(@"
-        SELECT 
-            SUM(AssignedQty) * 100.0 / SUM(RequiredQty)
-        FROM ProjectBricks
-        WHERE RequiredQty > 0
-    ", conn);
-
-            object? result = cmd.ExecuteScalar();
-            return result == null ? 0 : Math.Round(Convert.ToDouble(result), 1);
-        }
-
         public static List<(string Name, double Weight)> GetTopProjectsByWeight(int limit = 5)
         {
             var list = new List<(string, double)>();
@@ -562,26 +546,120 @@ namespace MOCbase.Repositories
             return list;
         }
 
-        public static Dictionary<string, int> GetBrickCategoriesUsage()
+        public static Dictionary<string, int> GetWarehouseShortages(int? projectId)
         {
-            var dict = new Dictionary<string, int>();
+            Dictionary<string, int> result = new();
 
             using var conn = Database.GetConnection();
             conn.Open();
 
-            using var cmd = new SQLiteCommand(@"
-        SELECT c.CategoryName, SUM(pb.RequiredQty) AS Qty
+            string sql = @"
+        SELECT 
+            b.SerialNumber,
+            SUM(pb.RequiredQty - pb.AssignedQty - IFNULL(i.Quantity, 0)) AS Missing
         FROM ProjectBricks pb
-        JOIN BrickCategory bc ON bc.Brick_id = pb.Brick_id
-        JOIN Category c ON c.Category_id = bc.Category_id
-        GROUP BY c.CategoryName
-    ", conn);
+        JOIN Bricks b ON b.Brick_id = pb.Brick_id
+        LEFT JOIN Inventory i ON i.Brick_id = b.Brick_id
+        WHERE (pb.RequiredQty - pb.AssignedQty - IFNULL(i.Quantity, 0)) > 0
+    ";
+
+            if (projectId.HasValue)
+                sql += " AND pb.Project_id = @pid";
+
+            sql += " GROUP BY b.SerialNumber ORDER BY Missing DESC LIMIT 10";
+
+            using var cmd = new SQLiteCommand(sql, conn);
+
+            if (projectId.HasValue)
+                cmd.Parameters.AddWithValue("@pid", projectId.Value);
 
             using var rd = cmd.ExecuteReader();
             while (rd.Read())
-                dict[rd.GetString(0)] = rd.GetInt32(1);
+            {
+                result[rd.GetString(0)] = rd.GetInt32(1);
+            }
 
-            return dict;
+            return result;
+        }
+
+        public static double GetAssignedCompletionPercent(int? projectId)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            string sql = @"
+        SELECT 
+            SUM(pb.AssignedQty) * 100.0 / NULLIF(SUM(pb.RequiredQty), 0)
+        FROM ProjectBricks pb
+        WHERE 1 = 1
+    ";
+
+            if (projectId.HasValue)
+                sql += " AND pb.Project_id = @pid";
+
+            using var cmd = new SQLiteCommand(sql, conn);
+
+            if (projectId.HasValue)
+                cmd.Parameters.AddWithValue("@pid", projectId.Value);
+
+            object? result = cmd.ExecuteScalar();
+
+            if (result == DBNull.Value || result == null)
+                return 0;
+
+            return Math.Round(Convert.ToDouble(result), 1);
+        }
+        public static Dictionary<string, int> GetBrickCategoriesUsage(int? projectId)
+        {
+            Dictionary<string, int> result = new();
+
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            string sql = @"
+        SELECT 
+            IFNULL(c.CategoryName, 'Brak kategorii') AS Category,
+            SUM(pb.RequiredQty) AS Qty
+        FROM ProjectBricks pb
+        JOIN Bricks b ON b.Brick_id = pb.Brick_id
+        LEFT JOIN BrickCategory bc ON bc.Brick_id = b.Brick_id
+        LEFT JOIN Category c ON c.Category_id = bc.Category_id
+        WHERE 1 = 1
+    ";
+
+            if (projectId.HasValue)
+                sql += " AND pb.Project_id = @pid";
+
+            sql += " GROUP BY Category ORDER BY Qty DESC";
+
+            using var cmd = new SQLiteCommand(sql, conn);
+
+            if (projectId.HasValue)
+                cmd.Parameters.AddWithValue("@pid", projectId.Value);
+
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+            {
+                result[rd.GetString(0)] = rd.GetInt32(1);
+            }
+
+            return result;
+        }
+
+        public static void CreateProject(string name, string description)
+        {
+            using var conn = Database.GetConnection();
+            conn.Open();
+
+            using var cmd = new SQLiteCommand(@"
+        INSERT INTO Project (Name, Description, Status, Image)
+        VALUES (@name, @desc, 'InProgress', '')
+    ", conn);
+
+            cmd.Parameters.AddWithValue("@name", name);
+            cmd.Parameters.AddWithValue("@desc", description);
+
+            cmd.ExecuteNonQuery();
         }
     }
 }

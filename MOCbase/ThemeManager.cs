@@ -62,6 +62,12 @@ namespace MOCbase
         {
             if (form == null) return;
 
+            form.BackColor = IsDarkMode
+                ? Color.FromArgb(45, 45, 45)
+                : Color.FromArgb(245, 245, 245);
+
+            form.ForeColor = IsDarkMode ? ForeDark : ForeLight;
+
             foreach (Control ctrl in form.Controls)
                 ApplyThemeToControl(ctrl);
         }
@@ -157,6 +163,10 @@ namespace MOCbase
                     else
                         c.ForeColor = IsDarkMode ? ForeDark : ForeLight;
                 }
+            }
+            else if (ctrl.Tag?.ToString() == "tile-button" && ctrl is Button btn)
+            {
+                StyleTileButton(btn);
             }
 
 

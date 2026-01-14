@@ -132,7 +132,7 @@ namespace MOCbase
             BuildProjectStatusChart();
             BuildBricksUsageChart();
             BuildTopInventoryChart();
-            BuildMissingInventoryChart();
+            BuildWarehouseShortageChart();
             BuildAverageBricksChart();
             BuildTopProjectsChart();
             BuildCompletionChart();
@@ -228,35 +228,43 @@ namespace MOCbase
             ));
         }
 
-        private void BuildMissingInventoryChart()
+        private void BuildWarehouseShortageChart()
         {
-            var data = BrickRepository.GetMissingInventoryBricks();
-
-            if (data.Count == 0)
-                return;
-
             Chart chart = new Chart();
-            ChartArea area = new ChartArea();
-            area.AxisX.Interval = 1;
-            chart.ChartAreas.Add(area);
+            chart.ChartAreas.Add(new ChartArea());
 
             Series s = new Series
             {
                 ChartType = SeriesChartType.Column,
-                IsValueShownAsLabel = true,
-                Color = Color.IndianRed
+                IsValueShownAsLabel = true
             };
-
-            foreach (var b in data)
-                s.Points.AddXY(b.Serial, b.Missing);
 
             chart.Series.Add(s);
 
-            flowStats.Controls.Add(CreateStatCard(
+            void Reload(int? projectId)
+            {
+                s.Points.Clear();
+
+                var data = ProjectRepository.GetWarehouseShortages(projectId);
+
+                foreach (var kv in data)
+                    s.Points.AddXY(kv.Key, kv.Value);
+            }
+
+            Reload(null);
+
+            var combo = CreateProjectComboBox(Reload);
+
+            var card = CreateStatCard(
                 "Braki magazynowe",
-                "Klocki wymagane w projektach, których aktualnie brakuje w magazynie.",
+                "Brakujące klocki względem wymagań projektu.",
                 chart
-            ));
+            );
+
+            card.Controls.Add(combo);
+            card.Controls.SetChildIndex(combo, 2);
+
+            flowStats.Controls.Add(card);
         }
 
         private void BuildAverageBricksChart()
@@ -310,35 +318,43 @@ namespace MOCbase
 
         private void BuildCompletionChart()
         {
-            double percent = ProjectRepository.GetAssignedCompletionPercent();
-
             Chart chart = new Chart();
             chart.ChartAreas.Add(new ChartArea());
+            chart.Legends.Add(new Legend { Docking = Docking.Right });
 
-            Legend legend = new Legend
-            {
-                Docking = Docking.Right,
-                Font = new Font("Segoe UI", 9)
-            };
-            chart.Legends.Add(legend);
-
-            Series s = new Series
+            Series series = new Series
             {
                 ChartType = SeriesChartType.Doughnut,
                 IsValueShownAsLabel = true,
                 LegendText = "#VALX"
             };
 
-            s.Points.AddXY("Przypisane (%)", percent);
-            s.Points.AddXY("Brakujące (%)", 100 - percent);
+            chart.Series.Add(series);
 
-            chart.Series.Add(s);
+            void Reload(int? projectId)
+            {
+                series.Points.Clear();
 
-            flowStats.Controls.Add(CreateStatCard(
+                double percent = ProjectRepository.GetAssignedCompletionPercent(projectId);
+
+                series.Points.AddXY("Przypisane (%)", percent);
+                series.Points.AddXY("Brakujące (%)", 100 - percent);
+            }
+
+            Reload(null);
+
+            var combo = CreateProjectComboBox(Reload);
+
+            var card = CreateStatCard(
                 "Stopień realizacji projektu",
-                "Procent przypisanych klocków względem wszystkich wymaganych.",
+                "Procent przypisanych klocków względem wymaganych.",
                 chart
-            ));
+            );
+
+            card.Controls.Add(combo);
+            card.Controls.SetChildIndex(combo, 2);
+
+            flowStats.Controls.Add(card);
         }
 
         private void BuildProjectWeightChart()
@@ -369,36 +385,82 @@ namespace MOCbase
 
         private void BuildCategoryUsageChart()
         {
-            var data = ProjectRepository.GetBrickCategoriesUsage();
-
             Chart chart = new Chart();
             chart.ChartAreas.Add(new ChartArea());
+            chart.Legends.Add(new Legend { Docking = Docking.Right });
 
-            Legend legend = new Legend
-            {
-                Docking = Docking.Right,
-                Font = new Font("Segoe UI", 9)
-            };
-            chart.Legends.Add(legend);
-
-            Series s = new Series
+            Series series = new Series
             {
                 ChartType = SeriesChartType.Pie,
                 IsValueShownAsLabel = true,
                 LegendText = "#VALX"
             };
 
-            foreach (var kv in data)
-                s.Points.AddXY(kv.Key, kv.Value);
+            chart.Series.Add(series);
 
-            chart.Series.Add(s);
+            void Reload(int? projectId)
+            {
+                series.Points.Clear();
 
-            flowStats.Controls.Add(CreateStatCard(
+                var data = ProjectRepository.GetBrickCategoriesUsage(projectId);
+
+                foreach (var kv in data)
+                    series.Points.AddXY(kv.Key, kv.Value);
+            }
+
+            Reload(null);
+
+            var combo = CreateProjectComboBox(Reload);
+
+            var card = CreateStatCard(
                 "Kategorie klocków w projektach",
-                "Udział poszczególnych kategorii klocków we wszystkich projektach.",
+                "Udział kategorii klocków w projekcie.",
                 chart
-            ));
+            );
+
+            card.Controls.Add(combo);
+            card.Controls.SetChildIndex(combo, 2);
+
+            flowStats.Controls.Add(card);
         }
 
+        private ComboBox CreateProjectComboBox(Action<int?> onChanged)
+        {
+            ComboBox cb = new ComboBox
+            {
+                Dock = DockStyle.Top,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Height = 30
+            };
+
+            cb.Items.Add(new ComboBoxItem("Wszystkie projekty", null));
+
+            foreach (var p in ProjectRepository.GetAll())
+                cb.Items.Add(new ComboBoxItem(p.Name, p.Id));
+
+            cb.SelectedIndex = 0;
+
+            cb.SelectedIndexChanged += (s, e) =>
+            {
+                if (cb.SelectedItem is ComboBoxItem item)
+                    onChanged(item.Value);
+            };
+
+            return cb;
+        }
+
+        private class ComboBoxItem
+        {
+            public string Text { get; }
+            public int? Value { get; }
+
+            public ComboBoxItem(string text, int? value)
+            {
+                Text = text;
+                Value = value;
+            }
+
+            public override string ToString() => Text;
+        }
     }
 }
