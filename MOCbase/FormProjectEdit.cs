@@ -39,7 +39,7 @@ namespace MOCbase
             BuildUI();
 
             project = ProjectRepository.GetProjectById(projectId)
-                      ?? throw new Exception("Projekt nie istnieje!");
+                      ?? throw new Exception("The project does not exist!");
 
             LoadProjectData();
             ThemeManager.ApplyTheme(this);
@@ -86,7 +86,7 @@ namespace MOCbase
 
             btnChangeImage = new Button
             {
-                Text = "Zmień zdjęcie",
+                Text = "Change picture",
                 Left = 20,
                 Top = 280,
                 Width = 250,
@@ -111,7 +111,7 @@ namespace MOCbase
 
             btnAddBrickToProject = new Button
             {
-                Text = "Dodaj klocek do projektu",
+                Text = "Add a brick to the project",
                 Left = 20,
                 Top = 720,
                 Width = 220,
@@ -123,7 +123,7 @@ namespace MOCbase
 
             btnSave = new Button
             {
-                Text = "Zapisz projekt",
+                Text = "Save the project",
                 Left = 280,
                 Top = 720,
                 Width = 180,
@@ -135,7 +135,7 @@ namespace MOCbase
 
             btnFinishProject = new Button
             {
-                Text = "Oznacz jako skończony",
+                Text = "Mark as finished",
                 Left = 480,
                 Top = 720,
                 Width = 220,
@@ -195,10 +195,10 @@ namespace MOCbase
 
             Label lblInfo = new Label
             {
-                Text = $"SN {b.SerialNumber} | Kolor: {b.Color} | " +
-                       $"Ilość wymagana: {b.Quantity} | " +
-                       $"Przypisana: {b.AssignedQty} | " +
-                       $"Magazyn: {warehouseQty}",
+                Text = $"SN {b.SerialNumber} | Color: {b.Color} | " +
+                       $"Quantity required: {b.Quantity} | " +
+                       $"Assigned: {b.AssignedQty} | " +
+                       $"Repository: {warehouseQty}",
                 Left = 10,
                 Top = 10,
                 Width = 650,
@@ -207,7 +207,7 @@ namespace MOCbase
 
             Button btnAddQty = new Button
             {
-                Text = "Zmień wymaganą",
+                Text = "Change required",
                 Left = 670,
                 Top = 5,
                 Width = 130,
@@ -217,7 +217,7 @@ namespace MOCbase
 
             Button btnAssign = new Button
             {
-                Text = "Przypisz",
+                Text = "Assign",
                 Left = 810,
                 Top = 5,
                 Width = 90,
@@ -227,7 +227,7 @@ namespace MOCbase
 
             Button btnUnassign = new Button
             {
-                Text = "Odejmij",
+                Text = "Subtract",
                 Left = 910,
                 Top = 5,
                 Width = 90,
@@ -237,7 +237,7 @@ namespace MOCbase
 
             Button btnRemove = new Button
             {
-                Text = "Usuń",
+                Text = "Delete",
                 Left = 1010,
                 Top = 5,
                 Width = 70,
@@ -273,11 +273,11 @@ namespace MOCbase
             int max = b.Quantity - b.AssignedQty;
             if (max <= 0)
             {
-                MessageBox.Show("Wszystkie wymagane klocki są już przypisane");
+                MessageBox.Show("All required blocks are already assigned");
                 return;
             }
 
-            using var input = new FormInputNumber("Przypisz ilość", max);
+            using var input = new FormInputNumber("Assign quantity", max);
             if (input.ShowDialog() != DialogResult.OK)
                 return;
 
@@ -305,12 +305,12 @@ namespace MOCbase
 
             if (b.AssignedQty <= 0)
             {
-                MessageBox.Show("Brak przypisanych klocków do oddania.");
+                MessageBox.Show("No assigned blocks to return.");
                 return;
             }
 
             using var frm = new FormInputNumber(
-                "Ile klocków oddać do magazynu?",
+                "How many blocks should be returned to the warehouse?",
                 b.AssignedQty);
 
             if (frm.ShowDialog() != DialogResult.OK)
@@ -337,11 +337,11 @@ namespace MOCbase
                 return;
 
             string msg = b.AssignedQty > 0
-                ? $"Ten klocek ma przypisane {b.AssignedQty} szt.\n" +
-                  "Zostaną one oddane do magazynu.\n\nCzy kontynuować?"
-                : "Czy na pewno usunąć ten klocek z projektu?";
+                ? $"This block has {b.AssignedQty} pieces assigned to it .\n" +
+                  "They will be put into storage.\n\nShould I continue?"
+                : "Are you sure you want to remove this block from the project?";
 
-            if (MessageBox.Show(msg, "Usuń klocek",
+            if (MessageBox.Show(msg, "Remove the brick",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                 return;
 
@@ -392,7 +392,7 @@ namespace MOCbase
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Zapisać zmiany?", "", MessageBoxButtons.YesNo)
+            if (MessageBox.Show("Save changes?", "", MessageBoxButtons.YesNo)
                 != DialogResult.Yes)
                 return;
 
@@ -404,7 +404,7 @@ namespace MOCbase
 
             ProjectRepository.UpdateProject(project);
 
-            MessageBox.Show("Projekt zapisany!");
+            MessageBox.Show("Project saved!");
 
             ProjectUpdated?.Invoke();
 
@@ -443,7 +443,7 @@ namespace MOCbase
         {
             bool completed = IsProjectCompleted();
 
-            btnFinishProject.Enabled = completed && project.Status != "Skończony";
+            btnFinishProject.Enabled = completed && project.Status != "Finished";
         }
 
         private void BtnFinishProject_Click(object? sender, EventArgs e)
@@ -451,9 +451,9 @@ namespace MOCbase
             if (!IsProjectCompleted())
             {
                 MessageBox.Show(
-                    "Projekt nie jest jeszcze ukończony.\n\n" +
-                    "Nie wszystkie klocki mają przypisaną wymaganą ilość.",
-                    "Nie można zakończyć projektu",
+                    "The project is not finished yet.\n\n" +
+                    "Not all bricks have the required quantity assigned.",
+                    "The project cannot be completed",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
@@ -461,16 +461,16 @@ namespace MOCbase
             }
 
             if (MessageBox.Show(
-                "Czy na pewno oznaczyć projekt jako ukończony?",
-                "Zakończ projekt",
+                "Are you sure you want to mark the project as completed?",
+                "Finish the project",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
-            project.Status = "Skończony";
+            project.Status = "Finished";
             ProjectRepository.UpdateProjectStatus(project.Id, "Finished");
 
-            MessageBox.Show("Projekt został oznaczony jako ukończony!");
+            MessageBox.Show("The project has been marked as completed!");
 
             UpdateFinishButtonState();
             ProjectUpdated?.Invoke();

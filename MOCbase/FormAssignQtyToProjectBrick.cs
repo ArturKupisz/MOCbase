@@ -24,12 +24,12 @@ namespace MOCbase
             this.brick = brick;
             this.projectId = projectId;
 
-            Text = "Dodaj ilość";
+            Text = "Add quantity";
             Width = 300;
             Height = 150;
 
             var label = new Label()
-            { Left = 20, Top = 20, Width = 45, Text = "Ilość:" };
+            { Left = 20, Top = 20, Width = 45, Text = "Quantity:" };
             Controls.Add(label);
 
             var txtQty = new TextBox()
@@ -42,7 +42,7 @@ namespace MOCbase
             {
                 if (!int.TryParse(txtQty.Text, out int qty) || qty <= 0)
                 {
-                    MessageBox.Show("Podaj poprawną ilość!");
+                    MessageBox.Show("Please enter the correct quantity!");
                     return;
                 }
 

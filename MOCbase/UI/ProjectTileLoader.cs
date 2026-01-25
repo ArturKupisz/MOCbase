@@ -79,7 +79,7 @@ namespace MOCbase.UI
 
             Label lblStatus = new Label
             {
-                Text = p.Status == "Finished" ? "Skończony" : "W trakcie",
+                Text = p.Status == "Finished" ? "Finished" : "In Progress",
                 ForeColor = p.Status == "Finished" ? Color.LimeGreen : Color.Orange,
                 Left = 150,
                 Top = 70,
@@ -132,7 +132,7 @@ namespace MOCbase.UI
             }
             Button btnDelete = new Button
             {
-                Text = "Usuń",
+                Text = "Delete",
                 Left = 550,
                 Top = 105,
                 Width = 150,
@@ -145,9 +145,9 @@ namespace MOCbase.UI
             btnDelete.Click += (s, e) =>
             {
                 var confirm = MessageBox.Show(
-                    $"Czy na pewno usunąć projekt:\n\n{p.Name}?\n\n" +
-                    "Wszystkie przypisane klocki wrócą do magazynu.",
-                    "Usuń projekt",
+                    $"Are you sure you want to delete the project:\n\n{p.Name}?\n\n" +
+                    "All assigned blocks will be returned to the warehouse.",
+                    "Delete the project",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning
                 );

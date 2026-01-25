@@ -37,7 +37,7 @@ namespace MOCbase
             projectData = ProjectRepository.GetProjectById(projectId);
             if (projectData == null)
             {
-                MessageBox.Show("Nie znaleziono projektu.");
+                MessageBox.Show("Project not found.");
                 Close();
                 return;
             }
@@ -91,7 +91,7 @@ namespace MOCbase
                 Width = 400,
                 Font = new Font("Segoe UI", 11, FontStyle.Bold),
                 ForeColor = projectData.Status == "Finished" ? Color.LimeGreen : Color.Orange,
-                Text = "Status: " + (projectData.Status == "Finished" ? "Skończony" : "W trakcie")
+                Text = "Status: " + (projectData.Status == "Finished" ? "Finished" : "In Progress")
             };
 
             flowBricks = new FlowLayoutPanel
@@ -157,7 +157,7 @@ namespace MOCbase
                 Top = 10,
                 Width = 120,
                 ForeColor = reqColor,
-                Text = $"Kolor: {b.Color}"
+                Text = $"Color: {b.Color}"
             });
 
             row.Controls.Add(new Label
@@ -166,7 +166,7 @@ namespace MOCbase
                 Top = 10,
                 Width = 120,
                 ForeColor = reqColor,
-                Text = $"Waga: {b.Weight} g"
+                Text = $"Weight: {b.Weight} g"
             });
 
             row.Controls.Add(new Label
@@ -177,9 +177,9 @@ namespace MOCbase
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
                 ForeColor = reqColor,
                 Text =
-                    $"Wymagana: {b.Quantity} | " +
-                    $"Przypisana: {b.AssignedQty} | " +
-                    $"Magazyn: {warehouseQty}"
+                    $"Required: {b.Quantity} | " +
+                    $"Assigned: {b.AssignedQty} | " +
+                    $"Repository: {warehouseQty}"
             });
 
             return row;

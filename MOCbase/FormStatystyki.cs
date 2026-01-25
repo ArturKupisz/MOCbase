@@ -157,15 +157,15 @@ namespace MOCbase
                 Font = new Font("Segoe UI", 10, FontStyle.Bold)
             };
 
-            series.Points.AddXY("Skończone", finished);
-            series.Points.AddXY("W trakcie", inProgress);
+            series.Points.AddXY("Finished", finished);
+            series.Points.AddXY("In Progress", inProgress);
 
             chart.Series.Add(series);
             chart.Legends.Add(new Legend());
 
             var card = CreateStatCard(
-                "Status projektów",
-                "Pokazuje ile projektów jest zakończonych, a ile w trakcie realizacji.",
+                "Project Status",
+                "It shows how many projects are completed and how many are in progress.",
                 chart
             );
 
@@ -194,8 +194,8 @@ namespace MOCbase
             chart.Series.Add(series);
 
             var card = CreateStatCard(
-                "Najczęściej używane klocki",
-                "Ilość klocków przypisanych do wszystkich projektów.",
+                "The most frequently used blocks",
+                "Number of blocks assigned to all projects.",
                 chart
             );
 
@@ -222,8 +222,8 @@ namespace MOCbase
             chart.Series.Add(s);
 
             flowStats.Controls.Add(CreateStatCard(
-                "Największe stany magazynowe",
-                "TOP klocki według ilości dostępnej w magazynie.",
+                "The largest stock levels",
+                "TOP blocks according to quantity available in stock.",
                 chart
             ));
         }
@@ -256,8 +256,8 @@ namespace MOCbase
             var combo = CreateProjectComboBox(Reload);
 
             var card = CreateStatCard(
-                "Braki magazynowe",
-                "Brakujące klocki względem wymagań projektu.",
+                "Out of stock",
+                "Missing blocks from project requirements.",
                 chart
             );
 
@@ -280,12 +280,12 @@ namespace MOCbase
                 IsValueShownAsLabel = true
             };
 
-            s.Points.AddXY("Średnia", avg);
+            s.Points.AddXY("Average", avg);
             chart.Series.Add(s);
 
             flowStats.Controls.Add(CreateStatCard(
-                "Średnia liczba klocków na projekt",
-                "Uśredniona ilość wymaganych klocków we wszystkich projektach.",
+                "Average number of blocks per project",
+                "Average number of blocks required across all projects.",
                 chart
             ));
         }
@@ -310,8 +310,8 @@ namespace MOCbase
             chart.Series.Add(s);
 
             flowStats.Controls.Add(CreateStatCard(
-                "Największe projekty",
-                "Projekty z największą ilością wymaganych klocków.",
+                "The biggest projects",
+                "Projects with the most required blocks.",
                 chart
             ));
         }
@@ -337,8 +337,8 @@ namespace MOCbase
 
                 double percent = ProjectRepository.GetAssignedCompletionPercent(projectId);
 
-                series.Points.AddXY("Przypisane (%)", percent);
-                series.Points.AddXY("Brakujące (%)", 100 - percent);
+                series.Points.AddXY("Assigned (%)", percent);
+                series.Points.AddXY("Missing (%)", 100 - percent);
             }
 
             Reload(null);
@@ -346,7 +346,7 @@ namespace MOCbase
             var combo = CreateProjectComboBox(Reload);
 
             var card = CreateStatCard(
-                "Stopień realizacji projektu",
+                "Degree of project implementation",
                 "Procent przypisanych klocków względem wymaganych.",
                 chart
             );
@@ -377,8 +377,8 @@ namespace MOCbase
             chart.Series.Add(s);
 
             flowStats.Controls.Add(CreateStatCard(
-                "Najcięższe projekty",
-                "Całkowita waga klocków użytych w projektach (g).",
+                "The toughest projects",
+                "Total weight of blocks used in the designs (g).",
                 chart
             ));
         }
@@ -413,8 +413,8 @@ namespace MOCbase
             var combo = CreateProjectComboBox(Reload);
 
             var card = CreateStatCard(
-                "Kategorie klocków w projektach",
-                "Udział kategorii klocków w projekcie.",
+                "Categories of blocks in projects",
+                "Participation of the building block categories in the project.",
                 chart
             );
 
@@ -433,7 +433,7 @@ namespace MOCbase
                 Height = 30
             };
 
-            cb.Items.Add(new ComboBoxItem("Wszystkie projekty", null));
+            cb.Items.Add(new ComboBoxItem("All projects", null));
 
             foreach (var p in ProjectRepository.GetAll())
                 cb.Items.Add(new ComboBoxItem(p.Name, p.Id));
@@ -461,6 +461,12 @@ namespace MOCbase
             }
 
             public override string ToString() => Text;
+        }
+
+        protected override void OnActivated(EventArgs e)
+        {
+            base.OnActivated(e);
+            BuildUI();
         }
     }
 }

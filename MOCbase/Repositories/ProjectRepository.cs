@@ -212,7 +212,7 @@ namespace MOCbase.Repositories
                     using var rd = cmd.ExecuteReader();
                     if (!rd.Read())
                     {
-                        error = "Nie znaleziono klocka w projekcie";
+                        error = "No block found in the project";
                         return false;
                     }
 
@@ -223,7 +223,7 @@ namespace MOCbase.Repositories
                 int remaining = required - assigned;
                 if (qty > remaining)
                 {
-                    error = $"Możesz przypisać maks. {remaining}";
+                    error = $"You can assign max. {remaining}";
                     return false;
                 }
 
@@ -239,7 +239,7 @@ namespace MOCbase.Repositories
 
                 if (inventoryQty < qty)
                 {
-                    error = "Brak wystarczającej ilości w magazynie";
+                    error = "Not enough stock in stock";
                     return false;
                 }
 
@@ -272,7 +272,7 @@ namespace MOCbase.Repositories
             catch
             {
                 tx.Rollback();
-                error = "Błąd przypisywania klocków";
+                error = "Block assignment error";
                 return false;
             }
         }
@@ -300,7 +300,7 @@ namespace MOCbase.Repositories
             }
 
             if (qty <= 0 || qty > assigned)
-                throw new Exception("Nieprawidłowa ilość do cofnięcia.");
+                throw new Exception("Invalid amount to undo.");
 
             // 2️⃣ odejmujemy z projektu
             using (var updProject = new SQLiteCommand(
@@ -728,6 +728,7 @@ namespace MOCbase.Repositories
                 throw;
             }
         }
+
 
     }
 }

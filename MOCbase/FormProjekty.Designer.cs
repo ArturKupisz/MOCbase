@@ -112,7 +112,7 @@
             btnAddNewProject.Name = "btnAddNewProject";
             btnAddNewProject.Size = new Size(172, 23);
             btnAddNewProject.TabIndex = 1;
-            btnAddNewProject.Text = "Dodaj Nowy Projekt";
+            btnAddNewProject.Text = "Add New Project";
             btnAddNewProject.UseVisualStyleBackColor = true;
             btnAddNewProject.Click += btnAddNewProject_Click;
             // 

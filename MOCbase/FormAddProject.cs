@@ -30,14 +30,14 @@ namespace MOCbase
         {
             Width = 500;
             Height = 320;
-            Text = "Nowy projekt";
+            Text = "New Project";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterParent;
 
             Label lblName = new Label
             {
-                Text = "Nazwa projektu",
+                Text = "Project Name",
                 Left = 20,
                 Top = 20,
                 Width = 200
@@ -52,7 +52,7 @@ namespace MOCbase
 
             Label lblDesc = new Label
             {
-                Text = "Opis projektu",
+                Text = "Project Description",
                 Left = 20,
                 Top = 80,
                 Width = 200
@@ -69,7 +69,7 @@ namespace MOCbase
 
             btnSave = new Button
             {
-                Text = "Utwórz projekt",
+                Text = "Create Project",
                 Left = 260,
                 Top = 210,
                 Width = 200
@@ -78,7 +78,7 @@ namespace MOCbase
 
             btnCancel = new Button
             {
-                Text = "Anuluj",
+                Text = "Cancel",
                 Left = 20,
                 Top = 210,
                 Width = 200
@@ -100,7 +100,7 @@ namespace MOCbase
 
             if (string.IsNullOrWhiteSpace(name))
             {
-                MessageBox.Show("Podaj nazwę projektu");
+                MessageBox.Show("Enter a project name");
                 return;
             }
 

@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             panelHeader = new Panel();
+            btnTop = new Button();
+            btnMenu = new Button();
+            lblTitle = new Label();
             panelMenu = new Panel();
             btnOptions = new Button();
             btnExit = new Button();
@@ -36,15 +39,12 @@
             buttonMagazyn = new Button();
             buttonProjekty = new Button();
             btnStronaGlowna = new Button();
-            btnTop = new Button();
-            btnMenu = new Button();
-            lblTitle = new Label();
             panelScroll = new Panel();
             panelInstrukcja = new Panel();
-            panel2 = new Panel();
-            panel1 = new Panel();
-            panelProjekty = new Panel();
-            panelKlocki = new Panel();
+            panelStat4 = new Panel();
+            panelStat3 = new Panel();
+            panelStat2 = new Panel();
+            panelStat1 = new Panel();
             btnStatystyki = new Button();
             btnMagazyn = new Button();
             btnProjekty = new Button();
@@ -64,6 +64,47 @@
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1284, 100);
             panelHeader.TabIndex = 0;
+            // 
+            // btnTop
+            // 
+            btnTop.BackgroundImageLayout = ImageLayout.None;
+            btnTop.Cursor = Cursors.Hand;
+            btnTop.FlatAppearance.BorderSize = 0;
+            btnTop.FlatStyle = FlatStyle.Flat;
+            btnTop.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            btnTop.Location = new Point(1012, 12);
+            btnTop.Name = "btnTop";
+            btnTop.Size = new Size(100, 65);
+            btnTop.TabIndex = 2;
+            btnTop.Text = "^";
+            btnTop.UseVisualStyleBackColor = true;
+            // 
+            // btnMenu
+            // 
+            btnMenu.BackColor = SystemColors.GrayText;
+            btnMenu.Cursor = Cursors.Hand;
+            btnMenu.FlatAppearance.BorderColor = Color.DimGray;
+            btnMenu.FlatAppearance.BorderSize = 2;
+            btnMenu.FlatStyle = FlatStyle.Flat;
+            btnMenu.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            btnMenu.ForeColor = Color.White;
+            btnMenu.Location = new Point(3, 3);
+            btnMenu.Name = "btnMenu";
+            btnMenu.Size = new Size(53, 50);
+            btnMenu.TabIndex = 1;
+            btnMenu.Text = "☰";
+            btnMenu.UseVisualStyleBackColor = false;
+            // 
+            // lblTitle
+            // 
+            lblTitle.Dock = DockStyle.Fill;
+            lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            lblTitle.Location = new Point(0, 0);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(1284, 100);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "MOCbase";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelMenu
             // 
@@ -146,56 +187,15 @@
             btnStronaGlowna.UseVisualStyleBackColor = true;
             btnStronaGlowna.Click += btnStronaGlowna_Click;
             // 
-            // btnTop
-            // 
-            btnTop.BackgroundImageLayout = ImageLayout.None;
-            btnTop.Cursor = Cursors.Hand;
-            btnTop.FlatAppearance.BorderSize = 0;
-            btnTop.FlatStyle = FlatStyle.Flat;
-            btnTop.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            btnTop.Location = new Point(1012, 12);
-            btnTop.Name = "btnTop";
-            btnTop.Size = new Size(100, 65);
-            btnTop.TabIndex = 2;
-            btnTop.Text = "^";
-            btnTop.UseVisualStyleBackColor = true;
-            // 
-            // btnMenu
-            // 
-            btnMenu.BackColor = SystemColors.GrayText;
-            btnMenu.Cursor = Cursors.Hand;
-            btnMenu.FlatAppearance.BorderColor = Color.DimGray;
-            btnMenu.FlatAppearance.BorderSize = 2;
-            btnMenu.FlatStyle = FlatStyle.Flat;
-            btnMenu.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            btnMenu.ForeColor = Color.White;
-            btnMenu.Location = new Point(3, 3);
-            btnMenu.Name = "btnMenu";
-            btnMenu.Size = new Size(53, 50);
-            btnMenu.TabIndex = 1;
-            btnMenu.Text = "☰";
-            btnMenu.UseVisualStyleBackColor = false;
-            // 
-            // lblTitle
-            // 
-            lblTitle.Dock = DockStyle.Fill;
-            lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            lblTitle.Location = new Point(0, 0);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(1284, 100);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "MOCbase";
-            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // panelScroll
             // 
             panelScroll.AutoScroll = true;
             panelScroll.BackColor = SystemColors.ControlLight;
             panelScroll.Controls.Add(panelInstrukcja);
-            panelScroll.Controls.Add(panel2);
-            panelScroll.Controls.Add(panel1);
-            panelScroll.Controls.Add(panelProjekty);
-            panelScroll.Controls.Add(panelKlocki);
+            panelScroll.Controls.Add(panelStat4);
+            panelScroll.Controls.Add(panelStat3);
+            panelScroll.Controls.Add(panelStat2);
+            panelScroll.Controls.Add(panelStat1);
             panelScroll.Controls.Add(btnStatystyki);
             panelScroll.Controls.Add(btnMagazyn);
             panelScroll.Controls.Add(btnProjekty);
@@ -213,37 +213,37 @@
             panelInstrukcja.Size = new Size(1120, 815);
             panelInstrukcja.TabIndex = 7;
             // 
-            // panel2
+            // panelStat4
             // 
-            panel2.BackColor = Color.LightSeaGreen;
-            panel2.Location = new Point(949, 97);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(250, 407);
-            panel2.TabIndex = 6;
+            panelStat4.BackColor = Color.LightSeaGreen;
+            panelStat4.Location = new Point(949, 97);
+            panelStat4.Name = "panelStat4";
+            panelStat4.Size = new Size(250, 407);
+            panelStat4.TabIndex = 6;
             // 
-            // panel1
+            // panelStat3
             // 
-            panel1.BackColor = Color.YellowGreen;
-            panel1.Location = new Point(659, 97);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(250, 407);
-            panel1.TabIndex = 5;
+            panelStat3.BackColor = Color.YellowGreen;
+            panelStat3.Location = new Point(659, 97);
+            panelStat3.Name = "panelStat3";
+            panelStat3.Size = new Size(250, 407);
+            panelStat3.TabIndex = 5;
             // 
-            // panelProjekty
+            // panelStat2
             // 
-            panelProjekty.BackColor = Color.Goldenrod;
-            panelProjekty.Location = new Point(371, 97);
-            panelProjekty.Name = "panelProjekty";
-            panelProjekty.Size = new Size(250, 407);
-            panelProjekty.TabIndex = 4;
+            panelStat2.BackColor = Color.Goldenrod;
+            panelStat2.Location = new Point(371, 97);
+            panelStat2.Name = "panelStat2";
+            panelStat2.Size = new Size(250, 407);
+            panelStat2.TabIndex = 4;
             // 
-            // panelKlocki
+            // panelStat1
             // 
-            panelKlocki.BackColor = Color.SandyBrown;
-            panelKlocki.Location = new Point(79, 97);
-            panelKlocki.Name = "panelKlocki";
-            panelKlocki.Size = new Size(250, 407);
-            panelKlocki.TabIndex = 3;
+            panelStat1.BackColor = Color.SandyBrown;
+            panelStat1.Location = new Point(79, 97);
+            panelStat1.Name = "panelStat1";
+            panelStat1.Size = new Size(250, 407);
+            panelStat1.TabIndex = 3;
             // 
             // btnStatystyki
             // 
@@ -317,10 +317,10 @@
         private Button btnProjekty;
         private Button btnStatystyki;
         private Button btnMagazyn;
-        private Panel panel2;
-        private Panel panel1;
-        private Panel panelProjekty;
-        private Panel panelKlocki;
+        private Panel panelStat4;
+        private Panel panelStat3;
+        private Panel panelStat2;
+        private Panel panelStat1;
         private Panel panelInstrukcja;
         private Button btnMenu;
         private Panel panelMenu;
