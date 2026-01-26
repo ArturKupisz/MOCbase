@@ -33,8 +33,8 @@ namespace MOCbase
             sideMenu.AttachAutoClose(btnExit);
             sideMenu.AttachAutoClose(btnTop);
 
-            scrollTop = new ScrollTopController(panelScroll, btnTop);
             BuildUI();
+            scrollTop = new ScrollTopController(flowStats, btnTop);
         }
         public string FormName => "FormStatystyki";
 
@@ -467,6 +467,8 @@ namespace MOCbase
         {
             base.OnActivated(e);
             BuildUI();
+
+            scrollTop = new ScrollTopController(flowStats, btnTop);
         }
     }
 }

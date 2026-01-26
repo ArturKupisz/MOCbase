@@ -24,6 +24,7 @@ namespace MOCbase
             FormNavigator.SetCurrent(this);
             ThemeManager.ApplyTheme(this);
 
+
             sideMenu = new SideMenuController(panelMenu, btnMenu);
             sideMenu.AttachAutoClose(btnProjekty);
             sideMenu.AttachAutoClose(btnMagazyn);
@@ -32,6 +33,7 @@ namespace MOCbase
             sideMenu.AttachAutoClose(btnOptions);
             sideMenu.AttachAutoClose(btnExit);
             sideMenu.AttachAutoClose(btnTop);
+
 
             LoadProjects();
 
@@ -75,7 +77,13 @@ namespace MOCbase
         public void LoadProjects()
         {
             var projects = ProjectRepository.GetAll();
-            ProjectTileLoader.LoadProjectsInto(this, panelInstrukcja, projects);
+
+            FlowLayoutPanel flow =
+                ProjectTileLoader.LoadProjectsInto(this, panelInstrukcja, projects);
+
+            // 🔥 TU PODPINASZ SCROLL TOP
+            scrollTop = new ScrollTopController(flow, btnTop);
+
             ThemeManager.ApplyTheme(this);
         }
 
@@ -95,7 +103,5 @@ namespace MOCbase
             };
             frm.ShowDialog();
         }
-
-
     }
 }

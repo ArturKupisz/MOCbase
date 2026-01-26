@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             panelHeader = new Panel();
             btnMenu = new Button();
             btnTop = new Button();
@@ -41,6 +42,7 @@
             btnStronaGlowna = new Button();
             panelScroll = new Panel();
             panelInstrukcja = new Panel();
+            TimerScroll = new System.Windows.Forms.Timer(components);
             panelHeader.SuspendLayout();
             panelMenu.SuspendLayout();
             panelScroll.SuspendLayout();
@@ -225,5 +227,6 @@
         private Button buttonMagazyn;
         private Button buttonProjekty;
         private Button btnStronaGlowna;
+        private System.Windows.Forms.Timer TimerScroll;
     }
 }
