@@ -30,14 +30,14 @@ namespace MOCbase
 
             Width = 600;
             Height = 520;
-            Text = "Dodaj klocek do projektu";
+            Text = "Add brick to the project";
 
             txtSearch = new TextBox
             {
                 Left = 20,
                 Top = 15,
                 Width = 300,
-                PlaceholderText = "Szukaj po SerialNumber..."
+                PlaceholderText = "Search by Sereal number..."
             };
             txtSearch.TextChanged += TxtSearch_TextChanged;
             Controls.Add(txtSearch);
@@ -58,13 +58,13 @@ namespace MOCbase
                 Top = 380,
                 Width = 100,
                 Name = "txtQty",
-                PlaceholderText = "Ilość"
+                PlaceholderText = "Quantity"
             };
             Controls.Add(txtQty);
 
             var btnAdd = new Button
             {
-                Text = "Dodaj",
+                Text = "Add",
                 Left = 150,
                 Top = 378,
                 Width = 100
@@ -112,13 +112,13 @@ namespace MOCbase
         {
             if (list.SelectedItem is not BrickListItem item)
             {
-                MessageBox.Show("Wybierz klocek!");
+                MessageBox.Show("Choose a brick!");
                 return;
             }
 
             if (!int.TryParse(txtQty.Text, out int qty) || qty <= 0)
             {
-                MessageBox.Show("Podaj poprawną ilość!");
+                MessageBox.Show("Enter a proper quantity!");
                 return;
             }
 

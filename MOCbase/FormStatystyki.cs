@@ -347,7 +347,7 @@ namespace MOCbase
 
             var card = CreateStatCard(
                 "Degree of project implementation",
-                "Procent przypisanych klocków względem wymaganych.",
+                "Percentage of assigned blocks relative to required blocks",
                 chart
             );
 

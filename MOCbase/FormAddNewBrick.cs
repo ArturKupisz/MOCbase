@@ -31,24 +31,24 @@ namespace MOCbase
 
             if (string.IsNullOrWhiteSpace(serial))
             {
-                MessageBox.Show("Podaj numer seryjny!");
+                MessageBox.Show("Enter serial number!");
                 return;
             }
 
             if (BrickRepository.SerialExists(serial))
             {
-                MessageBox.Show("Klocek o takim numerze seryjnym już istnieje!");
+                MessageBox.Show("Brick with such serial number already exists!");
                 return;
             }
 
             if (!double.TryParse(txtWeight.Text, out weight) || weight <= 0)
             {
-                MessageBox.Show("Podaj poprawną wagę!");
+                MessageBox.Show("Enter proper weight!");
                 return;
             }
 
-            if (MessageBox.Show("Czy na pewno chcesz utworzyć klocek?",
-                "Potwierdzenie", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            if (MessageBox.Show("Are you sure you want to add the brick?",
+                "Confirmation", MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
 
             // zapisujemy zdjęcie jeżeli dodaliśmy takie
@@ -62,7 +62,7 @@ namespace MOCbase
             InventoryRepository.CreateInventoryEntry(id);
             CategoryRepository.AssignBrickToCustom(id);
 
-            MessageBox.Show("Klocek utworzony!");
+            MessageBox.Show("Brick added!");
             BrickCreated?.Invoke();
             this.Close();
         }
