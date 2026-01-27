@@ -42,7 +42,6 @@
             btnStronaGlowna = new Button();
             panelScroll = new Panel();
             panelInstrukcja = new Panel();
-            panelStat4 = new Panel();
             panelStat3 = new Panel();
             panelStat2 = new Panel();
             panelStat1 = new Panel();
@@ -194,7 +193,6 @@
             panelScroll.AutoScroll = true;
             panelScroll.BackColor = SystemColors.ControlLight;
             panelScroll.Controls.Add(panelInstrukcja);
-            panelScroll.Controls.Add(panelStat4);
             panelScroll.Controls.Add(panelStat3);
             panelScroll.Controls.Add(panelStat2);
             panelScroll.Controls.Add(panelStat1);
@@ -215,18 +213,10 @@
             panelInstrukcja.Size = new Size(1120, 815);
             panelInstrukcja.TabIndex = 7;
             // 
-            // panelStat4
-            // 
-            panelStat4.BackColor = Color.LightSeaGreen;
-            panelStat4.Location = new Point(949, 97);
-            panelStat4.Name = "panelStat4";
-            panelStat4.Size = new Size(250, 407);
-            panelStat4.TabIndex = 6;
-            // 
             // panelStat3
             // 
             panelStat3.BackColor = Color.YellowGreen;
-            panelStat3.Location = new Point(659, 97);
+            panelStat3.Location = new Point(802, 96);
             panelStat3.Name = "panelStat3";
             panelStat3.Size = new Size(250, 407);
             panelStat3.TabIndex = 5;
@@ -234,7 +224,7 @@
             // panelStat2
             // 
             panelStat2.BackColor = Color.Goldenrod;
-            panelStat2.Location = new Point(371, 97);
+            panelStat2.Location = new Point(514, 96);
             panelStat2.Name = "panelStat2";
             panelStat2.Size = new Size(250, 407);
             panelStat2.TabIndex = 4;
@@ -242,7 +232,7 @@
             // panelStat1
             // 
             panelStat1.BackColor = Color.SandyBrown;
-            panelStat1.Location = new Point(79, 97);
+            panelStat1.Location = new Point(222, 96);
             panelStat1.Name = "panelStat1";
             panelStat1.Size = new Size(250, 407);
             panelStat1.TabIndex = 3;
@@ -319,7 +309,6 @@
         private Button btnProjekty;
         private Button btnStatystyki;
         private Button btnMagazyn;
-        private Panel panelStat4;
         private Panel panelStat3;
         private Panel panelStat2;
         private Panel panelStat1;

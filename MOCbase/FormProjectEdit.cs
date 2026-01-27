@@ -273,7 +273,7 @@ namespace MOCbase
             int max = b.Quantity - b.AssignedQty;
             if (max <= 0)
             {
-                MessageBox.Show("All required blocks are already assigned");
+                MessageBox.Show("All required bricks are already assigned");
                 return;
             }
 
@@ -305,12 +305,12 @@ namespace MOCbase
 
             if (b.AssignedQty <= 0)
             {
-                MessageBox.Show("No assigned blocks to return.");
+                MessageBox.Show("No assigned bricks to return.");
                 return;
             }
 
             using var frm = new FormInputNumber(
-                "How many blocks should be returned to the warehouse?",
+                "How many bricks should be returned to the warehouse?",
                 b.AssignedQty);
 
             if (frm.ShowDialog() != DialogResult.OK)
@@ -337,9 +337,9 @@ namespace MOCbase
                 return;
 
             string msg = b.AssignedQty > 0
-                ? $"This block has {b.AssignedQty} pieces assigned to it .\n" +
+                ? $"This brick has {b.AssignedQty} pieces assigned to it .\n" +
                   "They will be put into storage.\n\nShould I continue?"
-                : "Are you sure you want to remove this block from the project?";
+                : "Are you sure you want to remove this brick from the project?";
 
             if (MessageBox.Show(msg, "Remove the brick",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
